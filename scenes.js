@@ -1,4 +1,5 @@
-/* 背景場景：都用 art.js 的手繪筆刷畫，畫面 1080 × 1920，地平線大約在 y = 1450 */
+/* 背景場景：都用 art.js 的手繪筆刷畫，畫面 1080 × 1920，地平線大約在 y = 1450
+   © 2026 @dot_new. All rights reserved. 未經同意請勿複製、轉載或改作。 */
 (function (A) {
   'use strict';
   const K = A.kit;

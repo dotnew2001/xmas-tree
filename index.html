@@ -12,6 +12,7 @@
 <!-- ===================================================================== -->
 <title>做一棵你的聖誕樹</title>
 <meta name="description" content="選甜筒、可頌、布丁、雪人或松樹當基底，掛上星星、糖果和燈串，換上星空城市、狗狗小鎮、貓咪樂園、雪山小屋或自己拍的照片當背景。完成後會有小動物被你的樹吸引過來送禮物，還能下載直式圖片。">
+<meta name="author" content="@dot_new">
 <meta property="og:type" content="website">
 <meta property="og:title" content="做一棵你的聖誕樹">
 <meta property="og:description" content="選基底、掛裝飾、換背景，看看哪隻小動物會被你的樹吸引過來送禮物。">
@@ -86,7 +87,7 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 .cover-word{opacity:0;transform-origin:50% 70%}
 .welcome.play .cover-word{opacity:1;animation:wordIn .8s cubic-bezier(.2,1.2,.35,1) var(--dl,0s) both}
 @keyframes wordIn{0%{opacity:0;transform:translateY(-40%) scale(.35) rotate(-12deg)}55%{opacity:1;transform:translateY(5%) scale(1.08) rotate(4deg)}78%{transform:translateY(-2%) scale(.97) rotate(-2deg)}100%{opacity:1;transform:none}}
-.welcome .bottom{position:absolute;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;padding:0 12px calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:4px;justify-items:center}
+.welcome .bottom{position:absolute;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;padding:0 12px calc(env(safe-area-inset-bottom) + 26px);display:grid;gap:4px;justify-items:center}
 .wel-ui{opacity:0}
 .welcome.play .wel-ui{opacity:1;animation:uiIn .6s ease-out 1s both}
 @keyframes uiIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
@@ -99,6 +100,11 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 .snow-intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .studio.no-anim,.studio.no-anim *{transition:none!important}
 .welcome .link-btn{color:var(--warm)}
+/* 封面右下角的作者署名 */
+.wel-credit{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 6px);margin:0;font:700 15px/1 var(--hand);letter-spacing:.5px;color:var(--warm);opacity:0;pointer-events:none;user-select:none;-webkit-user-select:none}
+.welcome.play .wel-credit{animation:creditIn .6s ease-out 1.2s both}
+@keyframes creditIn{from{opacity:0}to{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.wel-credit{opacity:.8;animation:none}}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){.cover-word,.wel-ui{opacity:1}}
 </style>
@@ -113,6 +119,7 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
     <button type="button" class="btn big" id="startBtn"><span id="startLabel">開始做我的聖誕樹</span><i class="ico ico-star4" aria-hidden="true"></i></button>
     <button type="button" class="link-btn" id="resumeBtn" hidden>繼續做上次那棵樹</button>
   </div>
+  <p class="wel-credit" id="welCredit">@dot_new</p>
 </section>
 
 <style>

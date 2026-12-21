@@ -53,6 +53,14 @@
 - 誰會來送禮：art.js 的 `pickAnimals`（平常是狗狗，貓咪樂園背景是小貓）、`specialStories`（雪人基底→企鵝、鈴鐺→小鹿、巧克力金幣或小熊軟糖→小熊、什麼都沒放→狗狗，機率在 `SPECIAL_CHANCE`）；每隻說的話在 `STORIES`
 - 狗狗的圖：dog.png；畫出來多大在 art.js 的 `DOG_H`，站的位置在 `ANIMAL_SPOTS`
 
+## 版權
+
+© 2026 @dot_new. All rights reserved.
+
+這個網站的程式碼、插圖（封面、背景、狗狗和其他圖片）與文字都是作者的原創作品，沒有開放授權。歡迎來玩、分享網址；未經同意，請不要複製、轉載、修改，或用在其他網站和作品裡。
+
+（Gaegu 和粉圓 Huninn 兩套字型是 Google Fonts 的開源字型，依它們自己的授權使用。）
+
 ## 小提醒
 
 - 在 LINE、IG、FB 裡面打開時，下載圖片常常沒反應：可以長按預覽圖儲存，或改用 Safari、Chrome 打開。iPhone 可以按「分享圖片」再選「儲存影像」，直接存進照片。
