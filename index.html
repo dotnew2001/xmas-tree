@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- =====================================================================
+     網站設定：分享到 LINE、FB、Threads 時的預覽圖
+     把「你的帳號」換成你的 GitHub 帳號；儲存庫不叫 xmas-tree 的話也一起換
+     ===================================================================== -->
+<meta property="og:url" content="https://dotnew2001.github.io/xmas-tree/">
+<meta property="og:image" content="https://dotnew2001.github.io/xmas-tree/og.jpg">
+<!-- ===================================================================== -->
+<title>做一棵你的聖誕樹</title>
+<meta name="description" content="選甜筒、可頌、布丁、雪人或松樹當基底，掛上星星、糖果和燈串，換上星空城市、狗狗小鎮、貓咪樂園、雪山小屋或自己拍的照片當背景。完成後會有小動物被你的樹吸引過來送禮物，還能下載直式圖片。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="做一棵你的聖誕樹">
+<meta property="og:description" content="選基底、掛裝飾、換背景，看看哪隻小動物會被你的樹吸引過來送禮物。">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8a0b15">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" as="image" href="cover.jpg">
+<link rel="preload" as="image" href="cover-parts.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Huninn&display=swap">
+<style>
+/* UI：手繪聖誕卡。插畫、紙邊、圖示有手感；所有按鈕統一乾淨的圓角矩形（主按鈕 52px／圓角 12px，一般按鈕 44px／10px，分類 34px／8px） */
+:root{--ink:#422A23;--ink2:#6b5244;--cocoa:#422A23;--paper:#F9F0D7;--cream:#FFF7E7;--warm:#FFF7E7;--red:#D82414;--brick:#BD291B;--yellow:#FFC432;--beige:#EBDAB6;--apricot:#FBE3C8;--milktea:#C49A6C;
+  --green:#316737;--check:#248339;--gold:#E2B13C;--line:#E9D9B6;--deep:#1d3324;
+  --r-main:12px;--r-btn:10px;--r-cat:8px;--h-main:52px;--h-btn:44px;--grain:none;
+  --paper9:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cpath d='M25.0 3.0 L28.8 3.0 L32.5 3.0 L36.2 3.0 L40.0 3.0 L43.3 3.8 L46.7 4.6 L50.0 5.3 L53.3 5.8 L56.7 6.1 L60.0 6.2 L63.3 6.1 L66.7 5.8 L70.0 5.3 L73.3 4.6 L76.7 3.8 L80.0 3.0 L83.3 2.2 L86.7 1.4 L90.0 0.7 L93.3 0.2 L96.7 -0.1 L100.0 -0.2 L103.3 -0.1 L106.7 0.2 L110.0 0.7 L113.3 1.4 L116.7 2.2 L120.0 3.0 L123.8 3.0 L127.5 3.0 L131.2 3.0 L135.0 3.0 L139.3 3.4 L143.4 4.7 L147.2 6.7 L150.6 9.4 L153.3 12.8 L155.3 16.6 L156.6 20.7 L157.0 25.0 L157.0 28.8 L157.0 32.5 L157.0 36.2 L157.0 40.0 L156.2 43.3 L155.4 46.7 L154.7 50.0 L154.2 53.3 L153.9 56.7 L153.8 60.0 L153.9 63.3 L154.2 66.7 L154.7 70.0 L155.4 73.3 L156.2 76.7 L157.0 80.0 L157.8 83.3 L158.6 86.7 L159.3 90.0 L159.8 93.3 L160.1 96.7 L160.2 100.0 L160.1 103.3 L159.8 106.7 L159.3 110.0 L158.6 113.3 L157.8 116.7 L157.0 120.0 L157.0 123.8 L157.0 127.5 L157.0 131.2 L157.0 135.0 L156.6 139.3 L155.3 143.4 L153.3 147.2 L150.6 150.6 L147.2 153.3 L143.4 155.3 L139.3 156.6 L135.0 157.0 L131.2 157.0 L127.5 157.0 L123.8 157.0 L120.0 157.0 L116.7 156.2 L113.3 155.4 L110.0 154.7 L106.7 154.2 L103.3 153.9 L100.0 153.8 L96.7 153.9 L93.3 154.2 L90.0 154.7 L86.7 155.4 L83.3 156.2 L80.0 157.0 L76.7 157.8 L73.3 158.6 L70.0 159.3 L66.7 159.8 L63.3 160.1 L60.0 160.2 L56.7 160.1 L53.3 159.8 L50.0 159.3 L46.7 158.6 L43.3 157.8 L40.0 157.0 L36.2 157.0 L32.5 157.0 L28.8 157.0 L25.0 157.0 L20.7 156.6 L16.6 155.3 L12.8 153.3 L9.4 150.6 L6.7 147.2 L4.7 143.4 L3.4 139.3 L3.0 135.0 L3.0 131.2 L3.0 127.5 L3.0 123.8 L3.0 120.0 L3.8 116.7 L4.6 113.3 L5.3 110.0 L5.8 106.7 L6.1 103.3 L6.2 100.0 L6.1 96.7 L5.8 93.3 L5.3 90.0 L4.6 86.7 L3.8 83.3 L3.0 80.0 L2.2 76.7 L1.4 73.3 L0.7 70.0 L0.2 66.7 L-0.1 63.3 L-0.2 60.0 L-0.1 56.7 L0.2 53.3 L0.7 50.0 L1.4 46.7 L2.2 43.3 L3.0 40.0 L3.0 36.2 L3.0 32.5 L3.0 28.8 L3.0 25.0 L3.4 20.7 L4.7 16.6 L6.7 12.8 L9.4 9.4 L12.8 6.7 L16.6 4.7 L20.7 3.4 L25.0 3.0Z' fill='%23000'/%3E%3C/svg%3E");
+  --waveline:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16'%3E%3Cpath d='M0.0 9.3 L2.0 8.8 L4.0 8.4 L6.0 7.9 L8.0 7.5 L10.0 7.2 L12.0 6.9 L14.0 6.6 L16.0 6.4 L18.0 6.3 L20.0 6.3 L22.0 6.3 L24.0 6.4 L26.0 6.6 L28.0 6.9 L30.0 7.2 L32.0 7.5 L34.0 7.9 L36.0 8.4 L38.0 8.8 L40.0 9.3 L42.0 9.8 L44.0 10.2 L46.0 10.7 L48.0 11.1 L50.0 11.4 L52.0 11.7 L54.0 12.0 L56.0 12.2 L58.0 12.3 L60.0 12.3 L62.0 12.3 L64.0 12.2 L66.0 12.0 L68.0 11.7 L70.0 11.4 L72.0 11.1 L74.0 10.7 L76.0 10.2 L78.0 9.8 L80.0 9.3' fill='none' stroke='%238a6a3e' stroke-opacity='.32' stroke-width='2'/%3E%3C/svg%3E");
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16'%3E%3Cpath d='M0.0 16.0 L0.0 8.0 L0.0 8.0 L2.0 7.5 L4.0 7.1 L6.0 6.6 L8.0 6.2 L10.0 5.9 L12.0 5.6 L14.0 5.3 L16.0 5.1 L18.0 5.0 L20.0 5.0 L22.0 5.0 L24.0 5.1 L26.0 5.3 L28.0 5.6 L30.0 5.9 L32.0 6.2 L34.0 6.6 L36.0 7.1 L38.0 7.5 L40.0 8.0 L42.0 8.5 L44.0 8.9 L46.0 9.4 L48.0 9.8 L50.0 10.1 L52.0 10.4 L54.0 10.7 L56.0 10.9 L58.0 11.0 L60.0 11.0 L62.0 11.0 L64.0 10.9 L66.0 10.7 L68.0 10.4 L70.0 10.1 L72.0 9.8 L74.0 9.4 L76.0 8.9 L78.0 8.5 L80.0 8.0 L80.0 16.0Z' fill='%23000'/%3E%3C/svg%3E");
+  --font:Huninn,"jf open 粉圓 2.1","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--hand:Gaegu,"Comic Sans MS",cursive;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--deep) var(--snow,none) repeat;background-size:420px;color:var(--ink);font:16px/1.5 var(--font);overflow:hidden;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
+.app{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--deep)}
+@media (min-width:600px){.app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 20px 60px rgba(0,0,0,.45)}}
+.screen{position:absolute;inset:0}
+.view canvas.scene{position:absolute;left:0;top:0;display:block;touch-action:manipulation;outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-btn);min-height:var(--h-btn);padding:8px 18px;background-color:var(--red);background-image:var(--grain);color:var(--warm);font-size:16px;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;transition:transform .12s ease,filter .12s ease;-webkit-user-select:none;user-select:none}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:default;filter:none;transform:none}
+.btn.big,.btn.main{min-height:var(--h-main);border-radius:var(--r-main);font-size:18px;padding:10px 22px}
+.btn.big{width:100%}
+.btn.yellow{background-color:var(--yellow);color:var(--cocoa)}
+.btn.beige,.btn.dark{background-color:var(--beige);color:var(--cocoa)}
+.btn .ico{width:22px;height:22px}
+.btn svg{width:22px;height:22px;flex:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background-color:var(--beige);background-image:var(--grain);color:var(--cocoa);border-radius:var(--r-btn);padding:6px 14px;min-height:var(--h-btn);cursor:pointer;font-size:15px;white-space:nowrap;transition:transform .12s ease}
+.pill:active{transform:scale(.98)}
+.pill:disabled{opacity:.45}
+.pill.danger{background-color:#FBE0D9;color:var(--brick)}
+.link-btn{border:0;background:none;color:var(--cocoa);text-decoration:underline;text-underline-offset:4px;font-size:15px;padding:10px;cursor:pointer;min-height:44px;border-radius:var(--r-btn)}
+:is(.btn,.pill,.icon-btn,.cat,.chip,.card-btn,.sticker-btn,.ball-card,.tabbar button,.link-btn,.x,.seg button):focus-visible{outline:3px solid var(--cocoa);outline-offset:2px}
+/* 手繪圖示：ui-icons.png 一格一個 */
+.ico{display:inline-block;width:28px;height:28px;flex:none;background:url(ui-icons.png) no-repeat;background-size:1200% 100%;vertical-align:middle}
+.ico-home{background-position:0 0}.ico-undo{background-position:9.0909% 0}.ico-magic{background-position:18.1818% 0}.ico-trash{background-position:27.2727% 0}.ico-close{background-position:36.3636% 0}.ico-star4{background-position:45.4545% 0}
+.ico-bow{background-position:54.5455% 0}.ico-tree{background-position:63.6364% 0}.ico-bauble{background-position:72.7273% 0}.ico-deco{background-position:81.8182% 0}.ico-photo{background-position:90.9091% 0}.ico-check{background-position:100% 0}
+/* 奶油紙：紙邊微微起伏（只有紙張和插畫用不規則的邊） */
+.paper-card{background-color:var(--paper);background-image:var(--grain);border-radius:16px;-webkit-mask-box-image:var(--paper9) 40 fill / 20px round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<style>
+/* 首頁封面：主視覺（標題字、背景星星拆成圖層，星星慢慢閃、標題一個詞一個詞跳出來）。寬螢幕往兩邊延伸 */
+.welcome{position:fixed;inset:0;z-index:5;overflow:hidden;background:#8a0b15}
+.cover{position:absolute;inset:0}
+.cover-sky{position:absolute;inset:0}
+.cover-art{position:absolute;left:50%;top:0;height:100%;aspect-ratio:887/1774;transform:translateX(-50%)}
+.cover-bg{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+.cover-bg.on{opacity:1}
+.cover-star,.cover-word{position:absolute;display:block;background:url(cover-parts.png) no-repeat}
+.cover-star{animation:twinkle var(--d,3.6s) ease-in-out var(--dl,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.22;transform:scale(.76)}}
+.cover-word{opacity:0;transform-origin:50% 70%}
+.welcome.play .cover-word{opacity:1;animation:wordIn .8s cubic-bezier(.2,1.2,.35,1) var(--dl,0s) both}
+@keyframes wordIn{0%{opacity:0;transform:translateY(-40%) scale(.35) rotate(-12deg)}55%{opacity:1;transform:translateY(5%) scale(1.08) rotate(4deg)}78%{transform:translateY(-2%) scale(.97) rotate(-2deg)}100%{opacity:1;transform:none}}
+.welcome .bottom{position:absolute;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;padding:0 12px calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:4px;justify-items:center}
+.wel-ui{opacity:0}
+.welcome.play .wel-ui{opacity:1;animation:uiIn .6s ease-out 1s both}
+@keyframes uiIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* 說明卡片：寬一點、一行多放幾個字；只在詞和詞之間換行（<wbr>），不會把「風景」拆開 */
+.wel-text{margin:0 0 10px;color:var(--ink);padding:9px 12px;font-size:13px;line-height:1.55;text-align:center;word-break:keep-all}
+@media (max-width:385px){.welcome .bottom{padding-left:8px;padding-right:8px}.wel-text{padding:9px 10px}}
+@media (max-width:370px){.wel-text{font-size:12px}}
+/* 按「開始」後的開場：樹在最上層，雪一直下、從下面積起來蓋滿整個畫面，再淡出到工作台 */
+.snow-intro{position:fixed;inset:0;z-index:70;touch-action:none}
+.snow-intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.studio.no-anim,.studio.no-anim *{transition:none!important}
+.welcome .link-btn{color:var(--warm)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){.cover-word,.wel-ui{opacity:1}}
+</style>
+<section class="screen welcome" id="welcome" aria-labelledby="welTitle">
+  <div class="cover" aria-hidden="true">
+    <div class="cover-sky" id="coverSky"></div>
+    <div class="cover-art" id="coverArt"><img class="cover-bg" id="coverBg" src="cover.jpg" alt="" decoding="async"></div>
+  </div>
+  <h1 class="sr-only" id="welTitle">Dress up your tree 做一棵你的聖誕樹</h1>
+  <div class="bottom wel-ui" id="welUi">
+    <p class="wel-text paper-card">選一個<wbr>可愛的<wbr>基底，<wbr>掛滿<wbr>星星、<wbr>糖果<wbr>和燈串，<wbr>再換上<wbr>喜歡的<wbr>風景。<wbr>完成後，<wbr>會有<wbr>小動物<wbr>被你的樹<wbr>吸引過來<wbr>送禮物喔。</p>
+    <button type="button" class="btn big" id="startBtn"><span id="startLabel">開始做我的聖誕樹</span><i class="ico ico-star4" aria-hidden="true"></i></button>
+    <button type="button" class="link-btn" id="resumeBtn" hidden>繼續做上次那棵樹</button>
+  </div>
+</section>
+
+<style>
+.studio{display:flex;flex-direction:column}
+.stage-area{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+.top-tools{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none;z-index:3}
+.top-tools .spacer{flex:1}
+.tool-col{display:flex;flex-direction:column;gap:8px}
+.studio.playing .tool-col{display:none}
+#stage{touch-action:none}
+.icon-btn{pointer-events:auto;width:44px;height:44px;border-radius:var(--r-btn);border:0;background-color:var(--warm);background-image:var(--grain);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(40,24,16,.22);transition:transform .12s ease}
+.icon-btn:active{transform:scale(.98)}
+.icon-btn:disabled{cursor:default}
+.icon-btn:disabled .ico{opacity:.38}
+.icon-btn .ico{width:30px;height:30px}
+.icon-btn:focus-visible{outline-color:var(--yellow)}
+.float{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;display:flex;justify-content:center}
+.float-top{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 62px);z-index:3;display:flex;justify-content:center}
+.float-bar{display:flex;gap:6px;background-color:var(--warm);background-image:var(--grain);border-radius:14px;padding:6px;box-shadow:0 2px 10px rgba(0,0,0,.22);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.float-bar::-webkit-scrollbar{display:none}
+.float-bar .pill{padding:6px 12px;font-size:14.5px}
+/* 動物通知卡：左邊是來的小動物，右邊打開禮物 */
+.gift-prompt{width:100%;padding:12px 14px;animation:pop .45s cubic-bezier(.2,1.4,.4,1);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 12px}
+.gp-animal{grid-row:1/3;width:62px;height:62px}
+.gp-title{grid-column:2;font-size:19px;color:var(--brick);margin:0;line-height:1.35}
+.gp-text{grid-column:2;font-size:14px;line-height:1.5;margin:0;color:var(--ink2)}
+.gift-prompt .btn{grid-column:3;grid-row:1/3;white-space:nowrap;padding:8px 16px}
+.done-bar{padding:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.done-bar .btn{padding:8px 16px}
+/* 底部面板：奶油紙，上緣微微起伏 */
+.sheet{flex:none;position:relative;z-index:4;margin-top:-12px;padding-top:14px;background-color:var(--paper);background-image:var(--waveline),var(--grain);background-repeat:repeat-x,repeat;background-size:80px 16px,auto;padding-bottom:env(safe-area-inset-bottom);transition:padding .25s;
+  -webkit-mask:var(--wave) 0 0/80px 16px repeat-x,linear-gradient(#000,#000) 0 15px/100% calc(100% - 15px) no-repeat;mask:var(--wave) 0 0/80px 16px repeat-x,linear-gradient(#000,#000) 0 15px/100% calc(100% - 15px) no-repeat}
+.studio.playing .sheet{display:none}
+.sheet-body{height:clamp(196px,28vh,232px);height:clamp(196px,28dvh,232px);overflow:hidden;transition:height .25s}
+.grabber{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:72px;height:20px;border:0;background:none;cursor:pointer;z-index:2;padding:0;border-radius:var(--r-cat)}
+.grabber::before{content:"";display:block;width:44px;height:6px;border-radius:3px;background:var(--yellow);margin:5px auto 0}
+.sheet.collapsed .sheet-body{height:0}
+.sheet.collapsed{padding-top:32px}
+.pane{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 6px}
+.pane{scrollbar-width:none}.pane::-webkit-scrollbar{display:none}
+.pane-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:30px}
+.pane-head h2{font-size:17px;flex:1}
+.pane-head small{color:var(--ink2);font-size:13px}
+/* 底部五個分頁：選到的用淡杏色圓角矩形托住，圖示保持原本顏色 */
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:2px 6px 4px}
+.tabbar button{position:relative;isolation:isolate;border:0;background:none;display:grid;justify-items:center;align-content:center;gap:1px;padding:5px 0 4px;font-size:12.5px;line-height:1.2;color:var(--cocoa);cursor:pointer;min-height:60px;border-radius:12px}
+.tabbar button::before{content:"";position:absolute;inset:2px 3px;border-radius:12px;background:var(--apricot);opacity:0;z-index:-1;transition:opacity .15s}
+.tabbar button[aria-selected=true]{color:var(--brick);-webkit-text-stroke:.3px currentColor}
+.tabbar button[aria-selected=true]::before{opacity:1}
+.tabbar .ico,.tabbar svg{width:32px;height:32px}
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 8px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(66,42,35,.25) transparent}
+.hscroll::-webkit-scrollbar{height:5px}.hscroll::-webkit-scrollbar-thumb{background:rgba(66,42,35,.22);border-radius:3px}
+.hscroll>*{flex:none;scroll-snap-align:start}
+/* 基底、背景縮圖：像迷你明信片；選到的有圓角框和小勾 */
+.card-btn{position:relative;border:2px solid transparent;background:#fffdf8;border-radius:var(--r-btn);padding:4px 4px 3px;cursor:pointer;display:grid;justify-items:center;gap:3px;font-size:13px;width:84px;color:var(--cocoa);box-shadow:0 1px 3px rgba(66,42,35,.2);transition:transform .12s ease}
+.card-btn:active{transform:scale(.98)}
+.card-btn canvas{width:100%;height:auto;border-radius:6px;display:block}
+.card-btn.scene-card{width:78px}
+.card-btn[aria-pressed=true]{border-color:var(--milktea)}
+.card-btn[aria-pressed=true]::after{content:"";position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:7px;background:url(ui-icons.png) 100% 0/1200% 100% no-repeat,var(--warm);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+/* 飾品區：一整片松綠底布，飾品直接排在布上 */
+.cloth{position:relative;background-color:var(--green);background-image:var(--grain);border-radius:16px;-webkit-mask-box-image:var(--paper9) 40 fill / 20px round}
+.cloth::after{content:"";position:absolute;top:0;right:0;bottom:0;width:30px;background:linear-gradient(to right,rgba(49,103,55,0),var(--green) 85%);pointer-events:none}
+.sticker-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,56px);grid-auto-columns:56px;gap:2px 4px;overflow-x:auto;padding:9px 30px 7px 12px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(255,247,231,.45) transparent}
+.sticker-grid::-webkit-scrollbar{height:4px}
+.sticker-grid::-webkit-scrollbar-thumb{background:rgba(255,247,231,.45);border-radius:2px}
+.sticker-grid::-webkit-scrollbar-track{background:transparent}
+.sticker-btn{border:0;background:none;padding:0;border-radius:var(--r-btn);display:grid;place-items:center;cursor:pointer;scroll-snap-align:start;transition:transform .12s ease}
+.sticker-btn:active{transform:scale(.92)}
+.sticker-btn canvas{width:50px;height:50px}
+.sticker-btn:focus-visible{outline-color:var(--yellow);outline-offset:-2px}
+.ball-card{grid-row:span 2;grid-column:span 2;border:0;margin:2px 6px 2px 0;background:none;border-radius:var(--r-btn);display:grid;justify-items:center;align-content:center;gap:0;padding:4px;cursor:pointer;scroll-snap-align:start;transition:transform .12s ease;color:var(--warm)}
+.ball-card:focus-visible{outline-color:var(--yellow);outline-offset:-2px}
+.ball-card:active{transform:scale(.98)}
+.ball-card canvas{width:64px;height:64px}
+.ball-card b{font-weight:400;font-size:14px;line-height:1.25}
+.ball-card small{font-size:12px;line-height:1.25;color:var(--warm);opacity:.9}
+/* 分類（星星閃亮…、場景/純色/照片、彩帶/燈串…）：同一個元件。選到的只在文字後面墊一塊奶油黃圓角矩形 */
+.cat-row{display:flex;align-items:center;gap:6px;margin:-6px 0 2px}
+.cat-pills{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.cat-pills::-webkit-scrollbar{display:none}
+.count{flex:none;color:var(--ink2);font-size:13px}
+.seg{display:flex;gap:2px;margin:-6px 0 4px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.cat,.seg button{position:relative;isolation:isolate;flex:none;border:0;background:none;color:var(--cocoa);min-height:44px;padding:0 14px;font-size:15px;cursor:pointer;white-space:nowrap;border-radius:var(--r-cat)}
+.cat::before,.seg button::before{content:"";position:absolute;left:0;right:0;top:50%;height:34px;margin-top:-17px;border-radius:var(--r-cat);background-color:var(--yellow);background-image:var(--grain);opacity:0;z-index:-1}
+.cat[aria-pressed=true],.seg button[aria-selected=true]{-webkit-text-stroke:.45px currentColor}
+.cat[aria-pressed=true]::before,.seg button[aria-selected=true]::before{opacity:1}
+/* 彩帶、燈串、樹頂、表情的選項 */
+.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid transparent;background:#fffdf8;border-radius:var(--r-btn);padding:4px 14px 4px 6px;min-height:var(--h-btn);cursor:pointer;font-size:15px;white-space:nowrap;color:var(--cocoa);box-shadow:0 1px 2px rgba(66,42,35,.18);transition:transform .12s ease}
+.chip:active{transform:scale(.98)}
+.chip[aria-pressed=true]{border-color:var(--red);background:#FFF2E6}
+.chip canvas{width:34px;height:34px;flex:none}
+.sw{display:inline-block;width:28px;height:28px;border-radius:8px;flex:none}
+.g-none,.l-none{background:repeating-linear-gradient(45deg,#e8dcc4 0 4px,#fff 4px 8px)}
+.g-red{background:#e2473b}.g-candy{background:repeating-linear-gradient(45deg,#e2473b 0 6px,#fffaf0 6px 12px)}.g-gold{background:#f6c945}.g-pink{background:#f38fc4}.g-blue{background:#3e7fd4}
+.l-warm{background:radial-gradient(circle at 30% 35%,#ffc51f 0 4px,transparent 5px),radial-gradient(circle at 70% 66%,#ffd640 0 4px,transparent 5px),#2f4034}
+.l-multi{background:radial-gradient(circle at 28% 32%,#ff6b5a 0 4px,transparent 5px),radial-gradient(circle at 72% 40%,#5aa8ff 0 4px,transparent 5px),radial-gradient(circle at 48% 72%,#ffd65a 0 4px,transparent 5px),#2f4034}
+.l-cool{background:radial-gradient(circle at 30% 35%,#fff 0 4px,transparent 5px),radial-gradient(circle at 70% 66%,#9fd3ff 0 4px,transparent 5px),#2f4034}
+.nudge{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.nudge>span{font-size:14px;color:var(--ink2)}
+.nudge .pill{min-width:44px}
+.hint{font-size:13px;color:var(--ink2);margin:6px 0 0}
+.picker{display:grid;gap:9px}
+.sv{position:relative;height:64px;border-radius:var(--r-btn);touch-action:none;cursor:crosshair;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(var(--hue,120),100%,50%))}
+.sv-knob{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:8px;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none}
+/* 色相拉桿：握把是紅色彩球圖示 */
+.hue{-webkit-appearance:none;appearance:none;width:100%;height:42px;border-radius:var(--r-cat);background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00) center/100% 24px no-repeat;outline:none;margin:0;cursor:pointer}
+.hue::-webkit-slider-thumb{-webkit-appearance:none;width:42px;height:42px;border:0;border-radius:0;background:url(ui-icons.png) 72.7273% 0/1200% 100% no-repeat;box-shadow:none;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.hue::-moz-range-thumb{width:42px;height:42px;border:0;border-radius:0;background:url(ui-icons.png) 72.7273% 0/1200% 100% no-repeat;cursor:grab;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.hue::-moz-range-track{background:none}
+.hue:focus-visible{box-shadow:0 0 0 3px var(--yellow)}
+.presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.preset{flex:none;width:34px;height:34px;border-radius:8px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.photo-row{display:flex;gap:10px}
+.photo-row .btn{flex:1;padding:8px 10px}
+.photo-now{display:flex;align-items:center;gap:8px;margin-top:10px}
+.photo-now img{width:30px;height:54px;object-fit:cover;border-radius:6px;flex:none}
+.photo-now .pill{padding:6px 12px;font-size:14px}
+.form-head{position:relative;margin:0 0 2px}
+.form-hint{font-size:15px;color:var(--cocoa);margin:0;padding-right:48px}
+.form-bow{position:absolute;right:0;top:-10px;width:46px;height:40px;transform:rotate(8deg);pointer-events:none}
+.fields{display:grid;gap:4px;margin:0 0 10px}
+.line-field{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--gold);padding:2px 2px 0;min-height:38px}
+.line-field>span,.line-field>label{flex:none;width:4.6em;font-size:15px;color:var(--ink2)}
+/* 名字那一列：名字後面接「的聖誕樹」，最右邊是開關；關掉時名字欄變淡、不能填 */
+.name-field{gap:8px}
+.name-field #fName{min-width:0}
+.name-field .suffix{flex:none;font-style:normal;font-size:15px;color:var(--ink2);transition:opacity .2s}
+.name-field.off #fName,.name-field.off .suffix{opacity:.35}
+.line-field input:disabled{background:none;-webkit-text-fill-color:currentColor}
+.line-field input{flex:1;width:100%;border:0;background:none;outline:none;font-size:17px;color:var(--cocoa);padding:4px 0;min-height:34px}
+/* 上方標題的開關：開＝番茄紅，關＝米色，關掉時 Merry Christmas 變淡 */
+.switch-field{cursor:pointer}
+.switch-field b{flex:1;font:700 21px/1 var(--hand);color:var(--cocoa);letter-spacing:.5px;transition:opacity .2s}
+.switch-field.off b{opacity:.35}
+.line-field input.switch{-webkit-appearance:none;appearance:none;flex:none;width:48px;min-height:0;height:28px;padding:0;margin:0;border-radius:14px;background:var(--beige);box-shadow:inset 0 0 0 2px rgba(66,42,35,.12);position:relative;cursor:pointer;transition:background .2s}
+.line-field input.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(66,42,35,.35);transition:transform .2s}
+.line-field input.switch:checked{background:var(--red)}
+.line-field input.switch:checked::after{transform:translateX(20px)}
+.line-field input.switch:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+/* 比較矮的手機：完成頁省掉說明那一行，三列和按鈕才不用捲 */
+@media (max-height:830px){#pane-done .form-head{display:none}#pane-done .fields{margin-bottom:8px}#pane-done .line-field{min-height:34px}#pane-done .line-field input{min-height:30px;padding:3px 0}}
+.line-field input::placeholder{color:#a8927f}
+.line-field:focus-within{border-bottom-color:var(--red)}
+.err{color:#c0392b;font-size:14px;margin:4px 0 0}
+.err:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+</style>
+<section class="screen view studio" id="studio" aria-label="做聖誕樹" hidden>
+  <div class="stage-area" id="stageArea">
+    <canvas class="scene" id="stage" tabindex="0" aria-label="你的聖誕樹。點貼紙或表情可以選取，按住拖曳可以移動；選取後也能用方向鍵移動，Delete 拿掉。"></canvas>
+    <div class="top-tools">
+      <button type="button" class="icon-btn" id="homeBtn" aria-label="回到首頁" title="回到首頁"><i class="ico ico-home" aria-hidden="true"></i></button>
+      <span class="spacer"></span>
+      <div class="tool-col">
+      <button type="button" class="icon-btn" id="undoBtn" aria-label="復原" title="復原" disabled><i class="ico ico-undo" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn" id="surpriseBtn" aria-label="隨機裝飾" title="隨機裝飾"><i class="ico ico-magic" aria-hidden="true"></i></button>
+      <button type="button" class="icon-btn" id="clearBtn" aria-label="清空裝飾" title="清空裝飾（貼紙、彩帶、燈串、樹頂）"><i class="ico ico-trash" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="float">
+      <div class="float-bar" id="selBar" hidden>
+        <button type="button" class="pill" data-act="smaller">縮小</button>
+        <button type="button" class="pill" data-act="bigger">放大</button>
+        <button type="button" class="pill" data-act="rotate">轉一下</button>
+        <button type="button" class="pill" data-act="front">最上層</button>
+        <button type="button" class="pill" data-act="copy">複製</button>
+        <button type="button" class="pill danger" data-act="delete">拿掉</button>
+      </div>
+      <div class="float-bar" id="faceBar" hidden>
+        <button type="button" class="pill" data-face="up" aria-label="表情往上">↑</button>
+        <button type="button" class="pill" data-face="down" aria-label="表情往下">↓</button>
+        <button type="button" class="pill" data-face="left" aria-label="表情往左">←</button>
+        <button type="button" class="pill" data-face="right" aria-label="表情往右">→</button>
+        <button type="button" class="pill" data-face="center">置中</button>
+        <button type="button" class="pill danger" data-face="remove">拿掉表情</button>
+      </div>
+    </div>
+    <div class="float-top">
+      <div class="gift-prompt paper-card" id="giftPrompt" role="status" hidden>
+        <canvas class="gp-animal" id="gpAnimal" width="124" height="124" aria-hidden="true"></canvas>
+        <p class="gp-title" id="gpTitle"></p>
+        <p class="gp-text" id="gpText"></p>
+        <button type="button" class="btn yellow" id="gpOpen">打開禮物</button>
+      </div>
+      <div class="done-bar paper-card" id="doneBar" hidden>
+        <button type="button" class="btn yellow" id="doneDownload">下載圖片</button>
+        <button type="button" class="btn beige" id="doneEdit">繼續裝飾</button>
+        <button type="button" class="btn beige" id="doneNew">再做一棵</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet">
+    <button type="button" class="grabber" id="grabber" aria-label="收起或打開選單" aria-expanded="true"></button>
+    <div class="sheet-body">
+      <section class="pane" id="pane-base" role="tabpanel" aria-labelledby="tab-base">
+        <div class="pane-head"><h2>選一個基底</h2></div>
+        <div class="hscroll" id="baseRow"></div>
+      </section>
+      <section class="pane" id="pane-stickers" role="tabpanel" aria-labelledby="tab-stickers" hidden>
+        <div class="cat-row"><div class="cat-pills" id="catRow"></div><small class="count" id="itemCount" aria-label="樹上的裝飾數量">0 / 60</small></div>
+        <div class="cloth"><div class="sticker-grid" id="stickerGrid"></div></div>
+      </section>
+      <section class="pane" id="pane-deco" role="tabpanel" aria-labelledby="tab-deco" hidden>
+        <div class="seg" role="tablist" aria-label="彩帶、燈串、樹頂、表情" id="decoSeg">
+          <button type="button" role="tab" data-sub="garland" aria-selected="true">彩帶</button>
+          <button type="button" role="tab" data-sub="lights" aria-selected="false">燈串</button>
+          <button type="button" role="tab" data-sub="topper" aria-selected="false">樹頂</button>
+          <button type="button" role="tab" data-sub="face" aria-selected="false">表情</button>
+        </div>
+        <div class="hscroll" data-subpane="garland" id="garlandRow"></div>
+        <div class="hscroll" data-subpane="lights" id="lightsRow" hidden></div>
+        <div class="hscroll" data-subpane="topper" id="topperRow" hidden></div>
+        <div data-subpane="face" hidden>
+          <div class="hscroll" id="faceRow"></div>
+          <div class="nudge" id="facePad">
+            <span>位置</span>
+            <button type="button" class="pill" data-face="up" aria-label="表情往上">↑</button>
+            <button type="button" class="pill" data-face="down" aria-label="表情往下">↓</button>
+            <button type="button" class="pill" data-face="left" aria-label="表情往左">←</button>
+            <button type="button" class="pill" data-face="right" aria-label="表情往右">→</button>
+            <button type="button" class="pill" data-face="center">置中</button>
+          </div>
+          <p class="hint">也可以在樹上按住表情直接拖曳，不會超出樹的範圍。</p>
+        </div>
+      </section>
+      <section class="pane" id="pane-bg" role="tabpanel" aria-labelledby="tab-bg" hidden>
+        <div class="seg" role="tablist" aria-label="場景、純色、照片" id="bgSeg">
+          <button type="button" role="tab" data-sub="scene" aria-selected="true">場景</button>
+          <button type="button" role="tab" data-sub="color" aria-selected="false">純色</button>
+          <button type="button" role="tab" data-sub="photo" aria-selected="false">照片</button>
+        </div>
+        <div data-subpane="scene">
+          <div class="hscroll" id="sceneRow"></div>
+        </div>
+        <div data-subpane="color" hidden>
+          <div class="picker">
+            <div class="sv" id="svPad" role="slider" tabindex="0" aria-label="顏色的深淺和鮮豔度" aria-valuetext=""><span class="sv-knob" id="svKnob"></span></div>
+            <input type="range" class="hue" id="hue" min="0" max="360" step="1" value="120" aria-label="色相">
+            <div class="presets" id="presets"></div>
+          </div>
+        </div>
+        <div data-subpane="photo" hidden>
+          <div class="photo-row">
+            <button type="button" class="btn" id="camBtn">拍一張照片</button>
+            <button type="button" class="btn yellow" id="albumBtn">從相簿選</button>
+          </div>
+          <div class="photo-now" id="photoNow" hidden>
+            <img id="photoThumb" alt="你選的照片">
+            <button type="button" class="pill" id="photoUse">用這張當背景</button>
+            <button type="button" class="pill" id="photoRemove">刪掉照片</button>
+          </div>
+          <p class="hint">照片只會留在你的手機裡，不會上傳到任何地方。</p>
+          <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+          <input type="file" id="albumInput" accept="image/*" hidden>
+        </div>
+      </section>
+      <section class="pane" id="pane-done" role="tabpanel" aria-labelledby="tab-done" hidden>
+        <form id="treeForm" novalidate>
+          <div class="form-head"><p class="form-hint">圖片上的字（都可以不填）</p><i class="ico ico-bow form-bow" aria-hidden="true"></i></div>
+          <div class="fields">
+            <div class="line-field name-field" id="nameField"><label for="fName">你的名字</label><input id="fName" maxlength="12" autocomplete="nickname" placeholder="例如：小雪" enterkeyhint="next"><em class="suffix" aria-hidden="true">的聖誕樹</em><input type="checkbox" class="switch" id="fNameOn" checked aria-label="圖片下方寫「名字＋的聖誕樹」"></div>
+            <label class="line-field"><span>想說的話</span><input id="fSub" maxlength="24" placeholder="例如：今年辛苦了！" enterkeyhint="done"></label>
+            <label class="line-field switch-field" id="merryField"><span>上方標題</span><b>Merry Christmas</b><input type="checkbox" class="switch" id="fMerry" checked aria-label="圖片上方寫 Merry Christmas"></label>
+          </div>
+          <button type="submit" class="btn big" id="submitBtn">完成！看看誰會來<i class="ico ico-star4" aria-hidden="true"></i></button>
+          <p class="err" id="editErr" role="alert"></p>
+        </form>
+      </section>
+    </div>
+    <nav class="tabbar" role="tablist" aria-label="裝飾選項" id="tabbar">
+      <button type="button" role="tab" id="tab-base" data-tab="base" aria-selected="true" aria-controls="pane-base"><i class="ico ico-tree" aria-hidden="true"></i>基底</button>
+      <button type="button" role="tab" id="tab-stickers" data-tab="stickers" aria-selected="false" aria-controls="pane-stickers"><i class="ico ico-bauble" aria-hidden="true"></i>裝飾</button>
+      <button type="button" role="tab" id="tab-deco" data-tab="deco" aria-selected="false" aria-controls="pane-deco"><i class="ico ico-deco" aria-hidden="true"></i>彩帶燈串</button>
+      <button type="button" role="tab" id="tab-bg" data-tab="bg" aria-selected="false" aria-controls="pane-bg"><i class="ico ico-photo" aria-hidden="true"></i>背景</button>
+      <button type="button" role="tab" id="tab-done" data-tab="done" aria-selected="false" aria-controls="pane-done"><i class="ico ico-check" aria-hidden="true"></i>完成</button>
+    </nav>
+  </div>
+</section>
+
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(30,20,14,.5);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.modal-card{padding:26px 20px 22px;width:min(420px,100%);position:relative;text-align:center;max-height:calc(100dvh - 32px);overflow:auto;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
+.modal-card h2{font-size:28px;margin:2px 0 6px}
+.modal-card p{margin:6px 0}
+.x{position:absolute;top:8px;right:8px;border:0;background:none;cursor:pointer;width:44px;height:44px;border-radius:var(--r-btn);display:grid;place-items:center;padding:0}
+.x .ico{width:22px;height:22px}
+.stack{display:grid;gap:10px;margin-top:12px}
+.row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#dlImg{width:min(210px,52vw,21dvh);aspect-ratio:9/16;border-radius:14px;margin:8px auto;display:block;box-shadow:0 4px 14px rgba(0,0,0,.25);-webkit-touch-callout:default}
+.small{font-size:13.5px;color:var(--ink2)}
+.paper{position:relative;width:min(340px,100%);background:#fffdf4 repeating-linear-gradient(#fffdf4 0 37px,#e7ecf5 37px 39px);border-radius:6px 10px 8px 12px;padding:58px 24px 20px;transform:rotate(-2deg);box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:center;animation:paper .55s cubic-bezier(.2,1.3,.4,1)}
+.paper::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(246,201,69,.85);transform:rotate(3deg);border-radius:3px}
+.paper canvas{position:absolute;top:-86px;right:-10px;width:110px;height:120px}
+.paper-head{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.paper-text{font-size:23px;line-height:39px;margin:0 0 14px}
+.paper-sign{text-align:right;font-size:17px;color:var(--brick);margin:0 0 16px}
+.paper:focus{outline:none}
+.paper-text{position:relative}
+.note-ghost{visibility:hidden}
+.note-typed{position:absolute;left:0;right:0;top:0}
+.caret{display:inline-block;width:2px;height:1em;margin-left:2px;background:var(--cocoa);vertical-align:-.12em;animation:caret .9s steps(2,start) infinite}
+@keyframes caret{to{visibility:hidden}}
+.paper-sign,#noteOk{transition:opacity .45s ease}
+.paper.typing .paper-sign,.paper.typing #noteOk{opacity:0;pointer-events:none}
+.paper.typing{cursor:pointer}
+@keyframes paper{from{transform:translateY(40px) rotate(8deg) scale(.6);opacity:0}to{transform:rotate(-2deg);opacity:1}}
+.cam-card{padding:20px 16px 14px}
+.cam-card h2{font-size:24px}
+.cam-hint{font-size:14.5px;color:var(--ink2);margin:2px 8px 10px!important}
+.cam-view{position:relative;width:min(300px,74vw,44vh);width:min(300px,74vw,44dvh);aspect-ratio:1;margin:0 auto;border-radius:22px;overflow:hidden;background:#1d2a21;touch-action:none}
+.cam-view video,.cam-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cam-view video{object-fit:cover}
+.cam-view video.mirror{transform:scaleX(-1)}
+#camFrame{pointer-events:none}
+#camShot{cursor:grab;touch-action:none}
+.cam-msg{position:absolute;left:20%;right:20%;top:53%;transform:translateY(-50%);margin:0!important;color:var(--cream);font-size:14px;line-height:1.55;pointer-events:none}
+.cam-zoom{display:flex;align-items:center;gap:10px;margin:10px auto 0;width:min(300px,74vw);font-size:14px;color:var(--ink2)}
+.cam-zoom input{flex:1;accent-color:var(--red);height:28px}
+.cam-actions{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.cam-actions .btn{flex:1;min-height:50px;padding:8px 12px;font-size:16px}
+.cam-actions .pill{min-width:92px}
+.cam-actions .shutter{flex:none;min-width:110px}
+.parcel-modal{background:rgba(6,10,8,.5)}
+.parcel-box{display:grid;justify-items:center;gap:8px;text-align:center}
+.parcel-title{margin:0;color:var(--cream);font-size:28px;text-shadow:0 2px 12px rgba(0,0,0,.45);animation:pop .4s cubic-bezier(.2,1.3,.4,1)}
+.parcel{border:0;background:none;padding:0;margin:0;cursor:pointer;width:min(300px,78vw);aspect-ratio:600/640;transform-origin:50% 60%;animation:parcelIn .6s cubic-bezier(.2,1.3,.4,1) both,wiggle 3.2s 1.4s ease-in-out infinite}
+.parcel canvas{width:100%;height:100%;display:block}
+.parcel:focus{outline:none}
+.parcel:focus-visible{outline:3px dashed var(--yellow);outline-offset:8px;border-radius:24px}
+.parcel.opening{animation:parcelOpen .45s ease-in forwards}
+.parcel-hint{margin:0;color:rgba(255,246,226,.85);font-size:14px}
+@keyframes parcelIn{from{transform:translateY(70px) scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes wiggle{0%,78%,100%{transform:rotate(0)}82%{transform:rotate(-3deg)}86%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}94%{transform:rotate(1.5deg)}}
+@keyframes parcelOpen{0%{transform:scale(1)}30%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(.2) rotate(10deg);opacity:0}}
+.toast{position:fixed;left:0;right:0;margin:0 auto;top:calc(env(safe-area-inset-top) + 66px);background-color:var(--paper);background-image:var(--grain);color:var(--cocoa);padding:11px 20px;border-radius:12px;-webkit-mask-box-image:var(--paper9) 40 fill / 14px round;z-index:60;font-size:15px;width:max-content;max-width:min(400px,calc(100% - 32px));text-align:center;pointer-events:none;animation:pop .3s ease-out}
+</style>
+<div class="modal" id="dlModal" role="dialog" aria-modal="true" aria-labelledby="dlTitle" hidden>
+  <div class="modal-card paper-card">
+    <button type="button" class="x" data-close aria-label="關閉"><i class="ico ico-close" aria-hidden="true"></i></button>
+    <h2 id="dlTitle">你的聖誕樹圖片</h2>
+    <p id="dlText" hidden></p>
+    <p class="small" id="dlStatus"></p>
+    <img id="dlImg" alt="聖誕樹圖片預覽" hidden>
+    <div class="row2">
+      <button type="button" class="btn yellow" id="dlSave" data-autofocus>儲存圖片<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v13"/><path d="m6.5 12.5 5.5 5.5 5.5-5.5"/></svg></button>
+      <button type="button" class="btn beige" id="dlShare" hidden>分享圖片</button>
+    </div>
+    <p class="small" id="dlHint"></p>
+    <div class="stack" id="dlNextBox" hidden>
+      <button type="button" class="btn big" id="dlNext"><span id="dlNextLabel">送出，看看誰會來</span><i class="ico ico-star4" aria-hidden="true"></i></button>
+      <button type="button" class="btn beige" data-close>再改一下</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="camModal" role="dialog" aria-modal="true" aria-labelledby="camTitle" hidden>
+  <div class="modal-card paper-card cam-card">
+    <button type="button" class="x" data-close aria-label="關閉"><i class="ico ico-close" aria-hidden="true"></i></button>
+    <h2 id="camTitle">客製化彩球</h2>
+    <p class="cam-hint" id="camHint">把想放進彩球的東西對準圓圈，按下快門</p>
+    <div class="cam-view" id="camView">
+      <video id="camVideo" playsinline muted autoplay></video>
+      <canvas id="camShot" aria-label="拖曳移動照片，兩指或下面的拉桿可以縮放" hidden></canvas>
+      <canvas id="camFrame" aria-hidden="true"></canvas>
+      <p class="cam-msg" id="camMsg" role="status" hidden></p>
+    </div>
+    <label class="cam-zoom" id="camZoomRow" hidden><span>縮放</span><input type="range" id="camZoom" min="0" max="100" step="1" value="0"></label>
+    <div class="cam-actions" id="camLive">
+      <button type="button" class="pill" id="camAlbum">從相簿選</button>
+      <button type="button" class="btn main shutter" id="camShutter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg>拍照</button>
+      <button type="button" class="pill" id="camFlip">換鏡頭</button>
+    </div>
+    <div class="cam-actions" id="camAlt" hidden>
+      <button type="button" class="btn" id="camNative">拍一張照片</button>
+      <button type="button" class="btn beige" id="camAlbum2">從相簿選</button>
+    </div>
+    <div class="cam-actions" id="camAdjust" hidden>
+      <button type="button" class="btn beige" id="camRetake">重拍</button>
+      <button type="button" class="btn" id="camUse">做成彩球<i class="ico ico-star4" aria-hidden="true"></i></button>
+    </div>
+    <p class="small">照片只會留在你的手機裡，不會上傳到任何地方。</p>
+    <input type="file" id="ballCamInput" accept="image/*" capture="environment" hidden>
+    <input type="file" id="ballAlbumInput" accept="image/*" hidden>
+  </div>
+</div>
+
+<div class="modal parcel-modal" id="parcelModal" role="dialog" aria-modal="true" aria-labelledby="parcelTitle" data-sticky hidden>
+  <div class="parcel-box">
+    <p class="parcel-title" id="parcelTitle">你收到了一封信</p>
+    <button type="button" class="parcel" id="parcelBtn" aria-label="打開包裹，看看信裡寫了什麼" data-autofocus><canvas id="parcelCanvas" width="600" height="640" aria-hidden="true"></canvas></button>
+    <p class="parcel-hint" aria-hidden="true">點一下包裹打開</p>
+  </div>
+</div>
+
+<div class="modal" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteHead" hidden>
+  <div class="paper" tabindex="-1" data-autofocus>
+    <canvas id="noteAnimal" width="220" height="240" aria-hidden="true"></canvas>
+    <p class="paper-head" id="noteHead"></p>
+    <p class="paper-text"><span class="note-ghost" id="noteGhost" aria-hidden="true"></span><span class="note-typed" aria-hidden="true"><span id="noteText"></span><br><span id="noteEnd">祝你聖誕快樂！</span></span><span class="sr-only" id="noteAll"></span></p>
+    <p class="paper-sign" id="noteSign"></p>
+    <button type="button" class="btn" id="noteOk" data-close>收下了</button>
+  </div>
+</div>
+
+<div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resTitle" hidden>
+  <div class="modal-card paper-card">
+    <button type="button" class="x" data-close aria-label="關閉"><i class="ico ico-close" aria-hidden="true"></i></button>
+    <h2 id="resTitle">你的聖誕樹完成了！</h2>
+    <p>把有小動物的圖片存下來，分享給朋友吧！</p>
+    <div class="stack">
+      <button type="button" class="btn yellow big" id="resDownload" data-autofocus>下載圖片（直式 9:16）</button>
+      <button type="button" class="btn beige" id="resEdit">繼續裝飾這棵樹</button>
+      <button type="button" class="btn beige" id="resNew">再做一棵新的樹</button>
+    </div>
+  </div>
+</div>
+
+<div class="snow-intro" id="snowIntro" hidden aria-hidden="true"><canvas id="snowIntroCv"></canvas></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p style="color:#fff;text-align:center;padding:40px">這個網頁需要開啟 JavaScript 才能使用。</p></noscript>
+<script src="art.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
