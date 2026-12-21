@@ -685,6 +685,65 @@
     openModal(m);
   }
 
+  // ---------- 牛牛送的神秘禮物：看完信按「收下了」之後出現，點禮物盒打開是一張照片 ----------
+  const MYSTERY_PHOTO = 'gift.jpg';
+  let mysteryPre = null, mysteryRun = 0, mysteryTimers = [];
+  function preloadMystery() {
+    if (!mysteryPre && typeof Image !== 'undefined') { mysteryPre = new Image(); mysteryPre.src = MYSTERY_PHOTO; }
+  }
+  function showMystery(onDone) {
+    const run = ++mysteryRun;
+    mysteryTimers.forEach(clearTimeout);
+    mysteryTimers = [];
+    const m = $('#mysteryModal'), btn = $('#mysteryBtn'), photo = $('#mysteryPhoto'), img = $('#mysteryImg'), hint = $('#mysteryHint'), ok = $('#mysteryOk');
+    const draw = () => [['#mysteryBox', A.drawMysteryBox], ['#mysteryLid', A.drawMysteryLid]].forEach(([id, fn]) => {
+      const cv = $(id), x = cv.getContext('2d');
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      x.clearRect(0, 0, cv.width, cv.height);
+      fn(x, 91);
+    });
+    if (!btn.dataset.drawn) {
+      draw();
+      const ready = !document.fonts || !document.fonts.check || document.fonts.check('700 48px Gaegu');
+      if (ready) btn.dataset.drawn = '1';
+      else loadFonts('').then(() => { draw(); btn.dataset.drawn = '1'; });
+    }
+    preloadMystery();
+    if (!img.getAttribute('src')) img.src = MYSTERY_PHOTO;
+    m.classList.remove('opened');
+    btn.classList.remove('opening');
+    btn.hidden = false;
+    photo.hidden = true;
+    hint.hidden = false;
+    ok.hidden = true;
+    let opened = false;
+    const later = (fn, ms) => mysteryTimers.push(setTimeout(fn, REDUCE ? 0 : ms));
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      buzz();
+      btn.classList.add('opening');
+      // 照片載好才讓它跳出來（最多等 2.5 秒）
+      const loaded = img.complete ? Promise.resolve() : new Promise(res => { img.addEventListener('load', res, { once: true }); img.addEventListener('error', res, { once: true }); setTimeout(res, 2500); });
+      Promise.all([loaded, new Promise(res => later(res, 300))]).then(() => {
+        if (m.hidden || run !== mysteryRun) return;
+        photo.hidden = false;
+        m.classList.add('opened');
+        later(() => { btn.hidden = true; }, 500);
+        later(() => {
+          hint.hidden = true;
+          ok.hidden = false;
+          try { ok.focus({ preventScroll: true }); } catch (e) { ok.focus(); }
+        }, 650);
+      });
+    };
+    btn.onclick = open;
+    m._open = () => { if (!opened) open(); else if (!ok.hidden) closeModal(m); };
+    m._nudge = () => { if (!opened && btn.animate && !REDUCE) btn.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(4deg)' }, { transform: 'rotate(-2deg)' }, { transform: 'rotate(0)' }], { duration: 560 }); };
+    m._onClose = () => { mysteryTimers.forEach(clearTimeout); mysteryTimers = []; if (onDone) onDone(); };
+    openModal(m);
+  }
+
   // ---------- 客製化彩球：照片只留在這支手機（記憶體和 localStorage），不會上傳 ----------
   const BALL_MAX = 8, BALL_OUT = 360;
   const Balls = {
@@ -1031,7 +1090,7 @@
     },
     add(k) {
       if (this.locked()) return;
-      if (this.tree.items.length >= MAX_ITEMS) { toast('裝飾最多放 ' + MAX_ITEMS + ' 個喔'); return; }
+      if (this.tree.items.length >= MAX_ITEMS) { toast('吊飾最多放 ' + MAX_ITEMS + ' 個喔'); return; }
       this.snap();
       const p = this.spot(this.tree.items);
       const it = { k: k, x: Math.round(p[0]), y: Math.round(p[1]), s: 1, r: Math.round((Math.random() - 0.5) * 30) };
@@ -1046,13 +1105,13 @@
     // 客製化彩球：先確定還放得下，再打開拍照視窗
     openBallCam() {
       if (this.locked()) return;
-      if (this.tree.items.length >= MAX_ITEMS) { toast('裝飾最多放 ' + MAX_ITEMS + ' 個喔'); return; }
+      if (this.tree.items.length >= MAX_ITEMS) { toast('吊飾最多放 ' + MAX_ITEMS + ' 個喔'); return; }
       if (Balls.count(this.tree) >= BALL_MAX) { toast('客製化彩球最多 ' + BALL_MAX + ' 顆喔'); return; }
       BallCam.open();
     },
     addPhotoBall(canvas) {
       if (this.locked()) return false;
-      if (this.tree.items.length >= MAX_ITEMS) { toast('裝飾最多放 ' + MAX_ITEMS + ' 個喔'); return false; }
+      if (this.tree.items.length >= MAX_ITEMS) { toast('吊飾最多放 ' + MAX_ITEMS + ' 個喔'); return false; }
       if (Balls.count(this.tree) >= BALL_MAX) { toast('客製化彩球最多 ' + BALL_MAX + ' 顆喔'); return false; }
       const id = Balls.add(canvas);
       this.snap();
@@ -1114,7 +1173,7 @@
       if (act === 'rotate') it.r = ((it.r + 20 + 180) % 360) - 180;
       if (act === 'front') { this.tree.items.splice(i, 1); this.tree.items.push(it); this.stage.sel = this.tree.items.length - 1; }
       if (act === 'copy') {
-        if (this.tree.items.length >= MAX_ITEMS) { this.unsnap(); toast('裝飾最多放 ' + MAX_ITEMS + ' 個喔'); return; }
+        if (this.tree.items.length >= MAX_ITEMS) { this.unsnap(); toast('吊飾最多放 ' + MAX_ITEMS + ' 個喔'); return; }
         if (it.k === 'photo-ball' && Balls.count(this.tree) >= BALL_MAX) { this.unsnap(); toast('客製化彩球最多 ' + BALL_MAX + ' 顆喔'); return; }
         const c = Object.assign({}, it, { x: clamp(it.x + 60, 0, A.W), y: clamp(it.y + 50, 0, A.H) });
         this.tree.items.push(c);
@@ -1240,23 +1299,21 @@
       Object.keys(A.BASES).forEach(k => {
         baseRow.appendChild(el('button', { type: 'button', class: 'card-btn', 'data-set': 'base', 'data-val': k }, [el('canvas', { width: 152, height: 202, 'aria-hidden': 'true' }), el('span', { text: A.BASES[k].name })]));
       });
-      const cats = [['星星閃亮', ['star', 'sparkle']], ['糖果', ['candy']], ['甜點', ['dessert']], ['吊飾', ['ornament']]];
-      const grid = $('#stickerGrid'), catRow = $('#catRow');
-      // 第一個：客製化彩球（彩球中間有相機，一看就知道可以拍照）
+      // 「裝飾」分頁的吊飾：第一個是客製化彩球，後面依序是星星閃亮、糖果、甜點、吊飾，全部排在同一列
+      const ORNAMENT_ORDER = [['star', 'sparkle'], ['candy'], ['dessert'], ['ornament']];
+      const grid = $('#stickerGrid');
+      // 客製化彩球（彩球中間有相機，一看就知道可以拍照）
       const bc = el('canvas', { width: 152, height: 152, 'aria-hidden': 'true' }), bx = bc.getContext('2d');
       bx.setTransform(0.68, 0, 0, 0.68, 76, 90);
       A.drawPhotoBall(bx, null, 21);
       grid.appendChild(el('button', { type: 'button', class: 'ball-card', id: 'stk-photo-ball', 'data-photo-ball': true, 'aria-label': '客製化彩球：拍一張照片做成彩球' }, [bc, el('b', { text: '客製化彩球' }), el('small', { text: '拍照做成彩球' })]));
-      cats.forEach(([label, list], ci) => {
-        const keys = Object.keys(A.STICKERS).filter(k => list.indexOf(A.STICKERS[k].cat) >= 0 && !A.STICKERS[k].special);
-        const catKey = ci === 0 ? 'photo-ball' : keys[0];   // 第一個分類從客製化彩球開始
-        catRow.appendChild(el('button', { type: 'button', class: 'cat', 'data-jump': catKey, 'aria-pressed': String(ci === 0), text: label }));
-        keys.forEach(k => {
+      ORNAMENT_ORDER.forEach(list => {
+        Object.keys(A.STICKERS).filter(k => list.indexOf(A.STICKERS[k].cat) >= 0 && !A.STICKERS[k].special).forEach(k => {
           const cv = el('canvas', { width: 100, height: 100, 'aria-hidden': 'true' }), x = cv.getContext('2d');
           const off = k === 'comet' ? [-48, 30] : [0, 0];
           x.setTransform(0.64, 0, 0, 0.64, 50 + off[0] * 0.64, 50 + off[1] * 0.64);
           A.STICKERS[k].draw(x, A.hash(k));
-          grid.appendChild(el('button', { type: 'button', class: 'sticker-btn', 'data-add': k, 'data-cat': catKey, id: 'stk-' + k, 'aria-label': '加上' + A.STICKERS[k].name, title: A.STICKERS[k].name }, [cv]));
+          grid.appendChild(el('button', { type: 'button', class: 'sticker-btn', 'data-add': k, id: 'stk-' + k, 'aria-label': '加上' + A.STICKERS[k].name, title: A.STICKERS[k].name }, [cv]));
         });
       });
       const chips = (box, set, obj, swatch) => Object.keys(obj).forEach(k => box.appendChild(el('button', { type: 'button', class: 'chip', 'data-set': set, 'data-val': k }, [swatch ? swatch(k) : null, el('span', { text: obj[k].name || obj[k] })])));
@@ -1346,6 +1403,7 @@
     selectSub(seg, name) {
       $$('[data-sub]', seg).forEach(b => b.setAttribute('aria-selected', String(b.dataset.sub === name)));
       $$('[data-subpane]', seg.closest('.pane')).forEach(p => { p.hidden = p.dataset.subpane !== name; });
+      if (seg.id === 'stickerSeg') $('#itemCount').hidden = name !== 'ornament';   // 「0 / 60」只跟吊飾有關
       if (name === 'color') this.loadPicker();
     },
     bind() {
@@ -1358,24 +1416,9 @@
         if (e.target.closest('[data-photo-ball]')) { this.openBallCam(); return; }
         const a = e.target.closest('[data-add]');
         if (a) { this.add(a.dataset.add); return; }
-        const j = e.target.closest('[data-jump]');
-        if (j) {
-          const grid = $('#stickerGrid'), t = $('#stk-' + j.dataset.jump);
-          if (t) grid.scrollTo({ left: grid.scrollLeft + t.getBoundingClientRect().left - grid.getBoundingClientRect().left - 2, behavior: REDUCE ? 'auto' : 'smooth' });
-          $$('#catRow .cat').forEach(b => b.setAttribute('aria-pressed', String(b === j)));
-          return;
-        }
         const pr = e.target.closest('[data-color]');
         if (pr) { this.setColor(pr.dataset.color); this.endColor(); this.loadPicker(); }
       });
-      // 貼紙列捲動時，上面的分類跟著亮
-      const grid = $('#stickerGrid');
-      grid.addEventListener('scroll', () => {
-        const left = grid.getBoundingClientRect().left + 8;
-        const first = $$('.sticker-btn', grid).find(b => b.getBoundingClientRect().right > left);
-        if (!first) return;
-        $$('#catRow .cat').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jump === first.dataset.cat)));
-      }, { passive: true });
       $('#undoBtn').addEventListener('click', () => this.undo());
       $('#surpriseBtn').addEventListener('click', () => this.surprise());
       $('#clearBtn').addEventListener('click', () => this.clearItems());
@@ -1516,6 +1559,7 @@
       const d = this.done;
       if (!d) return;
       const kind = d.pick.animals[i], name = A.ANIMALS[kind].name;
+      preloadMystery();
       showParcel(() => showNote({ kind: kind, text: noteText(d.tree.note, i), head: name + '寫給你的信', sign: name }, () => {
         if (this.done !== d) return;
         const left = d.pick.animals.some((a, j) => this.stage.giftOpen[j] !== 'open');
@@ -1527,8 +1571,13 @@
         } else {
           $('#giftPrompt').hidden = true;
         }
-        if (!d.resultShown) { d.resultShown = true; this.showResult(); }
-        else if (!left) $('#doneBar').hidden = false;
+        const next = () => {
+          if (this.done !== d) return;
+          if (!d.resultShown) { d.resultShown = true; this.showResult(); }
+          else if (!left) $('#doneBar').hidden = false;
+        };
+        // 最後一封信看完，牛牛還送一份神秘禮物
+        if (left) next(); else showMystery(next);
       }));
     },
     showResult() {
@@ -1838,7 +1887,7 @@
     Welcome.init();
     loadFonts().then(() => Editor.stage.refresh(true));
   }
-  window.XmasApp = { Editor: Editor, Welcome: Welcome, Stage: Stage, SnowIntro: SnowIntro, NOTES: NOTES, NOTE_END: NOTE_END, noteText: noteText, showNote: showNote };
+  window.XmasApp = { Editor: Editor, Welcome: Welcome, Stage: Stage, SnowIntro: SnowIntro, NOTES: NOTES, NOTE_END: NOTE_END, noteText: noteText, showNote: showNote, showMystery: showMystery };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

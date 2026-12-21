@@ -61,7 +61,7 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 .pill:disabled{opacity:.45}
 .pill.danger{background-color:#FBE0D9;color:var(--brick)}
 .link-btn{border:0;background:none;color:var(--cocoa);text-decoration:underline;text-underline-offset:4px;font-size:15px;padding:10px;cursor:pointer;min-height:44px;border-radius:var(--r-btn)}
-:is(.btn,.pill,.icon-btn,.cat,.chip,.card-btn,.sticker-btn,.ball-card,.tabbar button,.link-btn,.x,.seg button):focus-visible{outline:3px solid var(--cocoa);outline-offset:2px}
+:is(.btn,.pill,.icon-btn,.chip,.card-btn,.sticker-btn,.ball-card,.tabbar button,.link-btn,.x,.seg button):focus-visible{outline:3px solid var(--cocoa);outline-offset:2px}
 /* 手繪圖示：ui-icons.png 一格一個 */
 .ico{display:inline-block;width:28px;height:28px;flex:none;background:url(ui-icons.png) no-repeat;background-size:1200% 100%;vertical-align:middle}
 .ico-home{background-position:0 0}.ico-undo{background-position:9.0909% 0}.ico-magic{background-position:18.1818% 0}.ico-trash{background-position:27.2727% 0}.ico-close{background-position:36.3636% 0}.ico-star4{background-position:45.4545% 0}
@@ -199,16 +199,15 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 .ball-card b{font-weight:400;font-size:14px;line-height:1.25}
 .ball-card small{font-size:12px;line-height:1.25;color:var(--warm);opacity:.9}
 /* 分類（星星閃亮…、場景/純色/照片、彩帶/燈串…）：同一個元件。選到的只在文字後面墊一塊奶油黃圓角矩形 */
-.cat-row{display:flex;align-items:center;gap:6px;margin:-6px 0 2px}
-.cat-pills{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
-.cat-pills::-webkit-scrollbar{display:none}
+.seg-row{display:flex;align-items:center;gap:6px;margin:-6px 0 4px}
+.seg-row .seg{flex:1;margin:0}
 .count{flex:none;color:var(--ink2);font-size:13px}
 .seg{display:flex;gap:2px;margin:-6px 0 4px;overflow-x:auto;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
-.cat,.seg button{position:relative;isolation:isolate;flex:none;border:0;background:none;color:var(--cocoa);min-height:44px;padding:0 14px;font-size:15px;cursor:pointer;white-space:nowrap;border-radius:var(--r-cat)}
-.cat::before,.seg button::before{content:"";position:absolute;left:0;right:0;top:50%;height:34px;margin-top:-17px;border-radius:var(--r-cat);background-color:var(--yellow);background-image:var(--grain);opacity:0;z-index:-1}
-.cat[aria-pressed=true],.seg button[aria-selected=true]{-webkit-text-stroke:.45px currentColor}
-.cat[aria-pressed=true]::before,.seg button[aria-selected=true]::before{opacity:1}
+.seg button{position:relative;isolation:isolate;flex:none;border:0;background:none;color:var(--cocoa);min-height:44px;padding:0 14px;font-size:15px;cursor:pointer;white-space:nowrap;border-radius:var(--r-cat)}
+.seg button::before{content:"";position:absolute;left:0;right:0;top:50%;height:34px;margin-top:-17px;border-radius:var(--r-cat);background-color:var(--yellow);background-image:var(--grain);opacity:0;z-index:-1}
+.seg button[aria-selected=true]{-webkit-text-stroke:.45px currentColor}
+.seg button[aria-selected=true]::before{opacity:1}
 /* 彩帶、燈串、樹頂、表情的選項 */
 .chip{display:inline-flex;align-items:center;gap:8px;border:2px solid transparent;background:#fffdf8;border-radius:var(--r-btn);padding:4px 14px 4px 6px;min-height:var(--h-btn);cursor:pointer;font-size:15px;white-space:nowrap;color:var(--cocoa);box-shadow:0 1px 2px rgba(66,42,35,.18);transition:transform .12s ease}
 .chip:active{transform:scale(.98)}
@@ -324,18 +323,14 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
         <div class="hscroll" id="baseRow"></div>
       </section>
       <section class="pane" id="pane-stickers" role="tabpanel" aria-labelledby="tab-stickers" hidden>
-        <div class="cat-row"><div class="cat-pills" id="catRow"></div><small class="count" id="itemCount" aria-label="樹上的裝飾數量">0 / 60</small></div>
-        <div class="cloth"><div class="sticker-grid" id="stickerGrid"></div></div>
-      </section>
-      <section class="pane" id="pane-deco" role="tabpanel" aria-labelledby="tab-deco" hidden>
-        <div class="seg" role="tablist" aria-label="彩帶、燈串、樹頂、表情" id="decoSeg">
-          <button type="button" role="tab" data-sub="garland" aria-selected="true">彩帶</button>
-          <button type="button" role="tab" data-sub="lights" aria-selected="false">燈串</button>
-          <button type="button" role="tab" data-sub="topper" aria-selected="false">樹頂</button>
-          <button type="button" role="tab" data-sub="face" aria-selected="false">表情</button>
+        <div class="seg-row">
+          <div class="seg" role="tablist" aria-label="吊飾、樹頂、表情" id="stickerSeg">
+            <button type="button" role="tab" data-sub="ornament" aria-selected="true">吊飾</button>
+            <button type="button" role="tab" data-sub="topper" aria-selected="false">樹頂</button>
+            <button type="button" role="tab" data-sub="face" aria-selected="false">表情</button>
+          </div>
+          <small class="count" id="itemCount" aria-label="樹上的吊飾數量">0 / 60</small>
         </div>
-        <div class="hscroll" data-subpane="garland" id="garlandRow"></div>
-        <div class="hscroll" data-subpane="lights" id="lightsRow" hidden></div>
         <div class="hscroll" data-subpane="topper" id="topperRow" hidden></div>
         <div data-subpane="face" hidden>
           <div class="hscroll" id="faceRow"></div>
@@ -349,6 +344,15 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
           </div>
           <p class="hint">也可以在樹上按住表情直接拖曳，不會超出樹的範圍。</p>
         </div>
+        <div class="cloth" data-subpane="ornament"><div class="sticker-grid" id="stickerGrid"></div></div>
+      </section>
+      <section class="pane" id="pane-deco" role="tabpanel" aria-labelledby="tab-deco" hidden>
+        <div class="seg" role="tablist" aria-label="彩帶、燈串" id="decoSeg">
+          <button type="button" role="tab" data-sub="garland" aria-selected="true">彩帶</button>
+          <button type="button" role="tab" data-sub="lights" aria-selected="false">燈串</button>
+        </div>
+        <div class="hscroll" data-subpane="garland" id="garlandRow"></div>
+        <div class="hscroll" data-subpane="lights" id="lightsRow" hidden></div>
       </section>
       <section class="pane" id="pane-bg" role="tabpanel" aria-labelledby="tab-bg" hidden>
         <div class="seg" role="tablist" aria-label="場景、純色、照片" id="bgSeg">
@@ -461,6 +465,30 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 @keyframes parcelIn{from{transform:translateY(70px) scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes wiggle{0%,78%,100%{transform:rotate(0)}82%{transform:rotate(-3deg)}86%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}94%{transform:rotate(1.5deg)}}
 @keyframes parcelOpen{0%{transform:scale(1)}30%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(.2) rotate(10deg);opacity:0}}
+/* 牛牛的神秘禮物：蓋子飛走、照片從盒子裡跳出來 */
+.mystery-stage{position:relative;display:grid;place-items:center;width:min(300px,80vw,calc(54dvh * .94));aspect-ratio:.94;margin:2px 0}
+.mystery-stage::before{content:"";position:absolute;left:-20%;top:50%;width:140%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,229,150,.5),rgba(255,229,150,0));opacity:0;transition:opacity .8s ease;pointer-events:none}
+.mystery-modal.opened .mystery-stage::before{opacity:1}
+.mystery-gift,.mystery-photo{grid-area:1/1}
+.mystery-gift{position:relative;width:92%}
+.mystery-gift canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mystery-gift.opening{animation:none}
+.mystery-gift.opening .m-lid{animation:lidOff .6s cubic-bezier(.25,.8,.4,1) forwards}
+.mystery-gift.opening .m-box{animation:boxGo .55s .2s ease-in forwards}
+@keyframes lidOff{30%{transform:translateY(-9%) rotate(-5deg)}100%{transform:translate(24%,-46%) rotate(28deg);opacity:0}}
+@keyframes boxGo{30%{transform:scale(1.05,.95)}100%{transform:translateY(6%) scale(.72);opacity:0}}
+.mystery-photo{position:relative;width:100%;margin:0;padding:9px;background:#fffdf6;border-radius:5px 8px 6px 9px;box-shadow:0 14px 34px rgba(0,0,0,.38);transform:rotate(-2deg);animation:photoOut .75s cubic-bezier(.2,1.25,.4,1) both}
+.mystery-photo::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:26px;margin-left:-46px;background:rgba(246,201,69,.85);transform:rotate(3deg);border-radius:3px}
+.mystery-photo img{display:block;width:100%;height:auto;border-radius:3px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+@keyframes photoOut{from{transform:translateY(24%) scale(.18) rotate(10deg);opacity:0}40%{opacity:1}to{transform:rotate(-2deg);opacity:1}}
+.tw{position:absolute;width:20px;height:20px;background:#ffe58a;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;pointer-events:none}
+.tw:nth-of-type(1){left:-8%;top:8%}.tw:nth-of-type(2){right:-7%;top:-2%;width:26px;height:26px}.tw:nth-of-type(3){right:-9%;top:56%;width:16px;height:16px}.tw:nth-of-type(4){left:-6%;top:74%;width:24px;height:24px}.tw:nth-of-type(5){left:46%;top:-9%;width:14px;height:14px}
+.mystery-modal.opened .tw{animation:twinkleGift 1.9s ease-in-out infinite}
+.mystery-modal.opened .tw:nth-of-type(2){animation-delay:.5s}.mystery-modal.opened .tw:nth-of-type(3){animation-delay:1.1s}.mystery-modal.opened .tw:nth-of-type(4){animation-delay:.8s}.mystery-modal.opened .tw:nth-of-type(5){animation-delay:1.4s}
+@keyframes twinkleGift{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.mystery-foot{display:grid;place-items:center;min-height:56px}
+.mystery-foot>*{grid-area:1/1}
+#mysteryOk{min-width:160px;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
 .toast{position:fixed;left:0;right:0;margin:0 auto;top:calc(env(safe-area-inset-top) + 66px);background-color:var(--paper);background-image:var(--grain);color:var(--cocoa);padding:11px 20px;border-radius:12px;-webkit-mask-box-image:var(--paper9) 40 fill / 14px round;z-index:60;font-size:15px;width:max-content;max-width:min(400px,calc(100% - 32px));text-align:center;pointer-events:none;animation:pop .3s ease-out}
 </style>
 <div class="modal" id="dlModal" role="dialog" aria-modal="true" aria-labelledby="dlTitle" hidden>
@@ -528,6 +556,25 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
     <p class="paper-text"><span class="note-ghost" id="noteGhost" aria-hidden="true"></span><span class="note-typed" aria-hidden="true"><span id="noteText"></span><br><span id="noteEnd">祝你聖誕快樂！</span></span><span class="sr-only" id="noteAll"></span></p>
     <p class="paper-sign" id="noteSign"></p>
     <button type="button" class="btn" id="noteOk" data-close>收下了</button>
+  </div>
+</div>
+
+<!-- 看完信按「收下了」之後：牛牛送的神秘禮物，點禮物盒打開是一張照片（gift.jpg） -->
+<div class="modal parcel-modal mystery-modal" id="mysteryModal" role="dialog" aria-modal="true" aria-labelledby="mysteryTitle" data-sticky hidden>
+  <div class="parcel-box">
+    <p class="parcel-title" id="mysteryTitle">牛牛送你的神秘禮物</p>
+    <div class="mystery-stage">
+      <button type="button" class="parcel mystery-gift" id="mysteryBtn" aria-label="打開牛牛送你的神秘禮物" data-autofocus>
+        <canvas class="m-box" id="mysteryBox" width="600" height="640" aria-hidden="true"></canvas>
+        <canvas class="m-lid" id="mysteryLid" width="600" height="640" aria-hidden="true"></canvas>
+      </button>
+      <figure class="mystery-photo" id="mysteryPhoto" hidden><img id="mysteryImg" alt="牛奶蜜蜜戴著聖誕帽，祝你聖誕快樂" width="975" height="1038"></figure>
+      <i class="tw" aria-hidden="true"></i><i class="tw" aria-hidden="true"></i><i class="tw" aria-hidden="true"></i><i class="tw" aria-hidden="true"></i><i class="tw" aria-hidden="true"></i>
+    </div>
+    <div class="mystery-foot">
+      <p class="parcel-hint" id="mysteryHint" aria-hidden="true">點一下禮物打開</p>
+      <button type="button" class="btn" id="mysteryOk" data-close hidden>謝謝牛牛！</button>
+    </div>
   </div>
 </div>
 

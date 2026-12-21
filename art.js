@@ -1034,6 +1034,60 @@
     dot(ctx, 294, 286, 5, '#e8675a', seed + 67);
   }
 
+  // ---------- 牛牛的神秘禮物：紅底白點的禮物盒 ----------
+  // 盒身和蓋子分開畫（都在 600 × 640 的方框裡），打開時蓋子連蝴蝶結、問號小卡一起飛走
+  const MYS = { box: '#d9443a', lid: '#e2503f', gold: '#f3c24f', goldDark: '#d29a2e', dots: '#fff3e2' };
+  function mysDots(ctx, shape, rows, y0, seed) {
+    ctx.save(); clipTo(ctx, shape);
+    let k = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < 7; c++) dot(ctx, 116 + c * 64 + (r % 2) * 32, y0 + r * 56, 11, MYS.dots, seed + k++);
+    ctx.restore();
+  }
+  function drawMysteryBox(ctx, seed) {
+    ctx.save(); ctx.globalAlpha *= 0.24;
+    paint(ctx, ellipse(300, 598, 228, 28), '#06110c', seed, { tex: false, wob: 3 });
+    ctx.restore();
+    const body = paint(ctx, rect(132, 300, 336, 290), MYS.box, seed + 1, { wob: 2.5, tex: { alpha: 0.12, color: '#f0786c', angle: 1.3, n: 8 } });
+    mysDots(ctx, body, 5, 346, seed + 10);
+    // 蓋子下面的影子
+    ctx.save(); clipTo(ctx, body); ctx.globalAlpha *= 0.3;
+    paint(ctx, rect(120, 292, 360, 34), '#3a0d08', seed + 50, { tex: false, wob: 1.5 });
+    ctx.restore();
+    ctx.save(); clipTo(ctx, body);
+    line(ctx, [[300, 280], [300, 620]], 50, MYS.gold, seed + 60);
+    line(ctx, [[287, 330], [287, 572]], 6, '#ffe39a', seed + 61, { alpha: 0.75 });
+    ctx.restore();
+    // 旁邊的小閃光
+    [[74, 206, 32], [528, 142, 24], [540, 446, 30], [62, 478, 22]].forEach(([x, y, r], i) => paint(ctx, move(sparklePts(r, r * 0.2), x, y), C.yellowLight, seed + 70 + i, { tex: false, wob: 0.6 }));
+  }
+  function drawMysteryLid(ctx, seed) {
+    const lid = paint(ctx, rect(108, 238, 384, 80), MYS.lid, seed + 1, { wob: 2.5, tex: { alpha: 0.12, color: '#f58a7f', angle: 1.3, n: 6 } });
+    mysDots(ctx, lid, 2, 262, seed + 10);
+    ctx.save(); clipTo(ctx, lid); line(ctx, [[300, 210], [300, 340]], 50, MYS.gold, seed + 20); ctx.restore();
+    // 蝴蝶結
+    paint(ctx, [ellipse(234, 194, 76, 46, 0.42), ellipse(366, 194, 76, 46, -0.42)], MYS.gold, seed + 30, { tex: { alpha: 0.14, color: '#fff0b8', angle: 0.4, n: 5 }, wob: 1.5 });
+    paint(ctx, [ellipse(248, 200, 34, 17, 0.42), ellipse(352, 200, 34, 17, -0.42)], MYS.goldDark, seed + 31, { tex: false, wob: 0.8 });
+    line(ctx, [[290, 232], [250, 304]], 26, MYS.gold, seed + 32, { taper: u => 1 - 0.25 * u });
+    line(ctx, [[310, 232], [354, 302]], 26, MYS.gold, seed + 33, { taper: u => 1 - 0.25 * u });
+    dot(ctx, 300, 224, 30, MYS.gold, seed + 34);
+    dot(ctx, 291, 215, 8, '#ffe8a8', seed + 35);
+    // 問號小卡（綁在蝴蝶結上）
+    line(ctx, quad([314, 238], [376, 266], [404, 346]), 4, '#8a5a2b', seed + 40);
+    ctx.save();
+    ctx.translate(410, 410);
+    ctx.rotate(-0.16);
+    ctx.save(); ctx.globalAlpha *= 0.22; paint(ctx, orient([[-50, -36], [-26, -60], [32, -60], [58, -34], [58, 70], [-50, 70]]), '#3b1610', seed + 41, { tex: false, wob: 1 }); ctx.restore();
+    paint(ctx, orient([[-56, -40], [-30, -64], [30, -64], [56, -40], [56, 64], [-56, 64]]), '#fff6e2', seed + 42, { wob: 1.2, tex: { alpha: 0.1, angle: 0.3, n: 4 } });
+    dot(ctx, 0, -42, 9, '#d6b48a', seed + 43);
+    dot(ctx, 0, -42, 4.5, '#8a5a2b', seed + 44);
+    ctx.fillStyle = C.red;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 104px Gaegu, "Comic Sans MS", cursive';
+    ctx.fillText('?', 2, 22);
+    ctx.restore();
+  }
+
   // ---------- 樹頂 ----------
   // 裝飾貼紙放大當樹頂：k 是貼紙、s 是放大倍數、bottom 是貼紙最下緣（讓它剛好坐在樹尖上）
   function stickerTopper(k, s, bottom, box) {
@@ -1524,7 +1578,7 @@
     drawScene, drawGround, drawBase, drawDecorations, drawSticker, drawAnimal, drawTexts, drawGrain, drawExtras,
     gift, giftBase, giftLid, hearts, lightBulbs, bulbGlow, bulbBody, dot, paint, ellipse, circle, face, snowFace,
     drawFaces, faceAnchors, faceHits, faceRange,
-    BALL_R, setBallPhoto, ballPhoto, drawPhotoBall, drawParcel, specialStories,
+    BALL_R, setBallPhoto, ballPhoto, drawPhotoBall, drawParcel, drawMysteryBox, drawMysteryLid, specialStories,
     ready() { return dogLoaded; },
     area(tree) { const b = BASES[clean(tree).base]; return b.shapes(); },
     stickerRadius(k) { const s = STICKERS[k]; return (s && s.r) || 54; }
