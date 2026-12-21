@@ -21,7 +21,8 @@
 | bg-taipei.jpg、bg-snowtown.jpg、bg-dogtown-grass.jpg、bg-cats.jpg | 4 張插畫背景（星空城市、雪人廣場、狗狗小鎮、貓咪樂園） |
 | app.js | 首頁封面、做樹、拖曳、選色、照片、客製化彩球、送禮動畫、信件包裹、下載 |
 | og.jpg | 貼到 LINE、FB、Threads 時的預覽圖 |
-| favicon.png | 瀏覽器分頁的小圖示 |
+| favicon.png | 瀏覽器分頁的小圖示（狗狗） |
+| apple-touch-icon.png | 加到手機主畫面時的圖示（狗狗） |
 
 ## 放上 GitHub Pages
 
@@ -32,7 +33,7 @@
 第一次設定時做過的步驟（換一個帳號或 repo 名稱時再做一次）：
 
 1. 右上角「+」→「New repository」，名稱填 `xmas-tree`，選「Public」，按「Create repository」。
-2. 點「uploading an existing file」，把上面 14 個檔案拖進去，按「Commit changes」。
+2. 點「uploading an existing file」，把上面 15 個檔案拖進去，按「Commit changes」。
 3. 到「Settings」→ 左邊「Pages」→ Source 選「Deploy from a branch」，Branch 選「main」和「/ (root)」，按「Save」。
 4. 帳號或 repo 名稱不一樣的話，把 index.html 最上面 `og:url`、`og:image` 裡的網址也換掉，分享到 LINE、FB 時才會出現預覽圖。
 
@@ -52,6 +53,18 @@
 - 彩帶粗細：art.js 的 `RIBBON`
 - 誰會來送禮：art.js 的 `pickAnimals`（平常是狗狗，貓咪樂園背景是小貓）、`specialStories`（雪人基底→企鵝、鈴鐺→小鹿、巧克力金幣或小熊軟糖→小熊、什麼都沒放→狗狗，機率在 `SPECIAL_CHANCE`）；每隻說的話在 `STORIES`
 - 狗狗的圖：dog.png；畫出來多大在 art.js 的 `DOG_H`，站的位置在 `ANIMAL_SPOTS`
+
+## 造訪人數
+
+用 GoatCounter 計算（不用 cookie、不記個人資料），後台在 https://dotnew.goatcounter.com 。只有正式網站會計算，預覽和本機測試不算。
+
+除了造訪人數，後台的頁面列表裡還會看到這幾件事各發生幾次：
+
+- `start-tree`：按了「開始做我的聖誕樹」
+- `send-tree`：做完按送出
+- `save-image`、`share-image`：儲存或分享了圖片
+
+不想把自己的手機或電腦算進去：用那台裝置打開 https://dotnew2001.github.io/xmas-tree/#toggle-goatcounter 一次（再開一次就恢復計算）。
 
 ## 版權
 

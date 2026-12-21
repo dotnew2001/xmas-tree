@@ -20,7 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#8a0b15">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="cover.jpg">
 <link rel="preload" as="image" href="cover-parts.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -546,6 +547,16 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 <div class="snow-intro" id="snowIntro" hidden aria-hidden="true"><canvas id="snowIntroCv"></canvas></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <noscript><p style="color:#fff;text-align:center;padding:40px">這個網頁需要開啟 JavaScript 才能使用。</p></noscript>
+<!-- 造訪人數：GoatCounter（不用 cookie、不記個人資料），後台 https://dotnew.goatcounter.com 。只在正式網站計算，預覽和本機測試不算 -->
+<script>
+  if (location.hostname === 'dotnew2001.github.io') {
+    var gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.setAttribute('data-goatcounter', 'https://dotnew.goatcounter.com/count');
+    document.head.appendChild(gc);
+  }
+</script>
 <script src="art.js"></script>
 <script src="scenes.js"></script>
 <script src="app.js"></script>

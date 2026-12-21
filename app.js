@@ -43,6 +43,10 @@
     '天氣再冷，也願你心裡一直有一盞亮著的燈。',
     '今年的你辛苦了，明年也請多多指教！'
   ];
+  // 造訪統計（GoatCounter）：只記「發生了幾次」，不記任何內容或個人資料；沒載入統計時什麼都不做
+  function track(path, title) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) { /* 統計失敗不影響網站 */ }
+  }
   const NOTE_END = '上帝祝福你，聖誕快樂！';   // 每封信最後都會加上這一句
   const noteText = (base, i) => NOTES[(((base >= 0 ? base : 0) + i * 11) % NOTES.length + NOTES.length) % NOTES.length];
 
@@ -548,13 +552,13 @@
     const fname = 'my-christmas-tree.png';
     const save = $('#dlSave');
     save.disabled = false;
-    save.onclick = () => { const a = el('a', { href: url, download: fname }); document.body.appendChild(a); a.click(); a.remove(); };
+    save.onclick = () => { track('save-image', '儲存圖片'); const a = el('a', { href: url, download: fname }); document.body.appendChild(a); a.click(); a.remove(); };
     let file = null, canShare = false;
     try { file = new File([blob], fname, { type: 'image/png' }); canShare = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShare = false; }
     if (canShare) {
       const sh = $('#dlShare');
       sh.hidden = false;
-      sh.onclick = async () => { try { await navigator.share({ files: [file], title: o.caption.title }); } catch (e) { /* 使用者取消分享 */ } };
+      sh.onclick = async () => { track('share-image', '分享圖片'); try { await navigator.share({ files: [file], title: o.caption.title }); } catch (e) { /* 使用者取消分享 */ } };
     }
     $('#dlHint').textContent = IN_APP
       ? '在 LINE、IG、FB 裡打開時常常不能直接下載：請長按上面的圖片儲存，或改用 Safari、Chrome 打開這個網頁。'
@@ -1475,6 +1479,7 @@
     },
     send() {
       if (this.busy) return;
+      track('send-tree', '送出聖誕樹');
       this.tree.note = Math.floor(Math.random() * NOTES.length);
       this.saveDraft();
       const tree = JSON.parse(JSON.stringify(this.tree)), pick = A.pickAnimals(tree);
@@ -1759,6 +1764,7 @@
     // 按「開始」：工作台先在封面底下準備好，下雪蓋滿畫面時收起封面，白色淡掉就看到工作台
     start() {
       if (this.starting) return;
+      track('start-tree', '開始做聖誕樹');
       const fresh = !!store.get('xmas.draft', null);
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { this.go(fresh); return; }
       this.starting = true;
