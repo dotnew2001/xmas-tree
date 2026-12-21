@@ -38,7 +38,7 @@
 
 ## 想自己調整
 
-- 小紙條上的 30 句話：app.js 最上面的 `NOTES`；每張最後都會再加一句「祝你聖誕快樂！」，在 `NOTE_END`
+- 小紙條上的 30 句話：app.js 最上面的 `NOTES`；每封信最後都會再加一句「上帝祝福你，聖誕快樂！」，在 `NOTE_END`
 - 第一次打開時的樹：app.js 的 `DEFAULT_TREE`
 - 首頁封面：標題字和星星的位置在 app.js 的 `COVER`；星星閃的快慢、標題跳出來的動畫在 index.html 的 `twinkle`、`wordIn`；說明文字大小在 index.html 的 `.wel-text`
 - 按「開始」後的下雪開場：app.js 的 `SnowIntro`（`COVER` 是積雪蓋滿畫面的秒數，`END` 是整段結束的秒數）
