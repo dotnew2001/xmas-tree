@@ -1146,7 +1146,7 @@
   }
 
   // ---------- 動物挑選規則 ----------
-  // 誰會來：七隻小動物隨機來；背景選貓咪樂園時是小貓。每隻有幾句自己的來意（後面會接「，還帶了一份禮物給你！」）
+  // 誰會來（看背景）：狗狗小鎮 → 牛奶、蜜蜜、次郎其中一隻；貓咪樂園 → 小貓；其他背景 → 七隻隨機。每隻有幾句自己的來意（後面會接「，還帶了一份禮物給你！」）
   const STORIES = {
     dog: ['牛奶一路搖著尾巴跑來，說也想跟你一起過聖誕節', '牛奶聞了聞你的樹，開心得轉了三圈', '牛奶跑了好遠好遠，就是想第一個來看你的樹',
       '白白的牛奶踩著雪跑來，差點跟雪地分不出來', '牛奶穿上聖誕樹裝，說要跟你的樹比比看誰比較可愛', '牛奶說聖誕節最想見的就是你，一大早就出門了',
@@ -1159,7 +1159,7 @@
     penguin: ['企鵝從南極搭了好久的船，就為了來看你的聖誕樹', '企鵝戴上毛帽和手套，一搖一擺地走來，說這裡比南極還溫暖', '企鵝滑著冰一路溜過來，差點撞到你的樹']
   };
   const CAT_LAND = '貓咪樂園的小貓派代表來看你的樹';
-  // 特別的故事：樹符合這些樣子時，有機會換成這些（不是每次都會發生）
+  // 特別的故事：抽到的那隻剛好跟樹的樣子有關時，有機會說這些（不會影響抽到誰）
   function specialStories(tree) {
     const out = [], has = k => tree.items.some(it => it.k === k);
     if (tree.base === 'snowman') out.push(['penguin', '企鵝看到雪人，以為遇到了老朋友']);
@@ -1169,9 +1169,10 @@
     return out;
   }
   const SPECIAL_CHANCE = 0.45;
-  // 平常的機率（比重）：七隻一樣；上一次來過的那隻，這次比重只剩三成，比較不會連續同一隻
+  // 抽籤的比重：每隻一樣；上一次來過的那隻，這次比重只剩三成，比較不會連續同一隻
   const ANIMAL_WEIGHTS = [['cat', 1], ['bear', 1], ['bunny', 1], ['penguin', 1], ['shiba', 1], ['poodle', 1], ['dog', 1]];
   const LAST_WEIGHT = 0.3;
+  const DOG_TOWN = ['shiba', 'poodle', 'dog'];   // 狗狗小鎮只會來這三隻：次郎、蜜蜜、牛奶
   function pickAnimals(tree, rand, last) {
     tree = clean(tree);
     const r = rand || Math.random, story = k => STORIES[k][Math.floor(r() * STORIES[k].length)];
@@ -1180,15 +1181,13 @@
       kind = 'cat';
       reason = r() < SPECIAL_CHANCE ? CAT_LAND : story('cat');
     } else {
-      const special = specialStories(tree);
-      if (special.length && r() < SPECIAL_CHANCE) { const sp = special[Math.floor(r() * special.length)]; kind = sp[0]; reason = sp[1]; }
-      else {
-        const ws = ANIMAL_WEIGHTS.map(([k, w]) => [k, k === last ? w * LAST_WEIGHT : w]);
-        let x = r() * ws.reduce((sum, p) => sum + p[1], 0);
-        kind = ws[ws.length - 1][0];
-        for (const [k, w] of ws) { if (x < w) { kind = k; break; } x -= w; }
-        reason = story(kind);
-      }
+      const pool = tree.bg === 'dogtown' ? ANIMAL_WEIGHTS.filter(p => DOG_TOWN.indexOf(p[0]) >= 0) : ANIMAL_WEIGHTS;
+      const ws = pool.map(([k, w]) => [k, k === last ? w * LAST_WEIGHT : w]);
+      let x = r() * ws.reduce((sum, p) => sum + p[1], 0);
+      kind = ws[ws.length - 1][0];
+      for (const [k, w] of ws) { if (x < w) { kind = k; break; } x -= w; }
+      const sp = specialStories(tree).filter(p => p[0] === kind);
+      reason = sp.length && r() < SPECIAL_CHANCE ? sp[Math.floor(r() * sp.length)][1] : story(kind);
     }
     return { animals: [kind], reason: reason, title: ANIMALS[kind].name + '來送禮了！', total: tree.items.length };
   }
@@ -1502,7 +1501,7 @@
     drawScene, drawGround, drawBase, drawDecorations, drawSticker, drawAnimal, drawTexts, drawGrain, drawExtras,
     gift, giftBase, giftLid, hearts, lightBulbs, bulbGlow, bulbBody, dot, paint, ellipse, circle, face, snowFace,
     drawFaces, faceAnchors, faceHits, faceRange,
-    BALL_R, setBallPhoto, ballPhoto, drawPhotoBall, drawParcel, specialStories, ANIMAL_WEIGHTS,
+    BALL_R, setBallPhoto, ballPhoto, drawPhotoBall, drawParcel, specialStories, ANIMAL_WEIGHTS, DOG_TOWN,
     // 等這幾隻小動物的圖載好（沒指定就不用等）
     ready(kinds) { return Promise.all((kinds || []).map(loadAnimal)); },
     animalReady, loadAnimal,
