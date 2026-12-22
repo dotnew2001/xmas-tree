@@ -57,10 +57,13 @@
   // 首頁封面：紅底插畫 cover.jpg；標題四個字和背景星星都在 cover-parts.png。以下是它們在插畫（887×1774）上的位置
   // words：[x, y, 寬, 高, 在 cover-parts.png 上的 x, y, 寬, 高]；stars：[x, y, 寬, 高, 在 cover-parts.png 上的 x, y, 1＝大星星]
   const COVER = {
-    size: [887, 1774], sheet: [1673, 344], art: [367, 1330],
+    size: [887, 1774], sheet: [1673, 328], art: [0, 1275],
     words: [[128.6, 81.4, 428.2, 149.8, 0, 0, 549, 192], [569.6, 81.4, 189.5, 149.8, 553, 0, 243, 192], [99.4, 222.5, 350.2, 149.8, 800, 0, 449, 192], [462.7, 222.5, 324.5, 149.8, 1253, 0, 416, 192]],
-    stars: [[560, 17, 47, 46, 0, 196, 0], [29, 20, 123, 133, 51, 196, 1], [225, 43, 46, 45, 178, 196, 0], [795, 62, 47, 47, 228, 196, 0], [26, 211, 46, 46, 279, 196, 0], [704, 418, 135, 148, 329, 196, 1], [206, 422, 45, 45, 468, 196, 0], [65, 465, 116, 134, 517, 196, 1], [595, 466, 45, 45, 637, 196, 0], [245, 533, 44, 46, 686, 196, 0], [691, 614, 46, 44, 734, 196, 0], [35, 670, 46, 47, 784, 196, 0], [153, 686, 46, 46, 834, 196, 0], [722, 696, 109, 119, 884, 196, 1], [763, 853, 44, 43, 997, 196, 0]]
+    stars: [[714, 493, 115, 128, 0, 196, 1], [39, 30, 104, 113, 119, 196, 1], [75, 539, 97, 115, 227, 196, 1], [732, 770, 89, 100, 328, 196, 1], [570, 26, 28, 27, 421, 196, 0], [805, 72, 28, 27, 453, 196, 0], [234, 51, 27, 27, 485, 196, 0], [36, 220, 27, 27, 516, 196, 0], [46, 744, 26, 27, 547, 196, 0], [605, 540, 26, 26, 577, 196, 0], [255, 608, 26, 26, 607, 196, 0], [772, 925, 26, 26, 637, 196, 0], [216, 497, 27, 25, 667, 196, 0], [701, 688, 26, 25, 698, 196, 0], [164, 760, 25, 25, 728, 196, 0]],
+    // 兩隻狗狗站在樹的兩邊（插畫上的位置）；開場時從左右兩邊跑進來
+    dogs: [{ src: 'animal-dog.png', side: 'l', x: 17.8, y: 870, w: 316.5, h: 393.9 }, { src: 'animal-poodle.png', side: 'r', x: 620.6, y: 870, w: 243.8, h: 393.3 }]
   };
+
 
   // ---------- 小工具 ----------
   const store = {
@@ -229,7 +232,7 @@
     giftSprite(ci, s, seed) { return this.box('g|' + ci + '|' + s + '|' + seed, 230, 230, 115, 210, x => A.gift(x, 0, 0, s, ci, seed)); }
     giftBaseSprite(ci, s, seed) { return this.box('gb|' + ci + '|' + s + '|' + seed, 230, 260, 115, 235, x => A.giftBase(x, 0, 0, s, ci, seed)); }
     giftLidSprite(ci, s, seed) { return this.box('gl|' + ci + '|' + s + '|' + seed, 240, 170, 120, 115, x => A.giftLid(x, 0, 0, s, ci, seed)); }
-    animalSprite(kind, i) { return this.box('a|' + kind + '|' + i, 420, 470, 210, 440, x => A.drawAnimal(x, kind, 0, 0, 0.92, 8000 + i * 31, false)); }
+    animalSprite(kind, i) { return this.box('a|' + kind + '|' + i + '|' + (A.animalReady(kind) ? 1 : 0), 420, 470, 210, 440, x => A.drawAnimal(x, kind, 0, 0, 0.92, 8000 + i * 31, false)); }
     glowSprite(color) { return this.box('h|' + color, 104, 104, 52, 52, x => A.bulbGlow(x, 0, 0, color, 1, 1)); }
     bulbSprite(color, i) { return this.box('b|' + color + '|' + (i % 5), 40, 52, 20, 22, x => A.bulbBody(x, 0, 0, color, SEED + 800 + (i % 5), true)); }
     waiting() { return this.giftReady && this.extras.animals.some((a, i) => this.giftOpen[i] !== 'open'); }
@@ -403,7 +406,7 @@
           finished = false;
           ctx.save();
           ctx.setTransform(k, 0, 0, k, this.ox * k, 0);
-          A.hearts(ctx, sp.x + (j - 1) * 46, sp.y - 360 - hh * 140, 1 + j * 0.15, Math.sin(hh * Math.PI), 9000 + j);
+          A.hearts(ctx, sp.x + (j - 1) * 46, sp.y - ((A.ANIMALS[kind] && A.ANIMALS[kind].h) || 360) * 0.92 - 30 - hh * 140, 1 + j * 0.15, Math.sin(hh * Math.PI), 9000 + j);
           ctx.restore();
         }
       });
@@ -607,7 +610,8 @@
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.clearRect(0, 0, cv.width, cv.height);
     if (!kind) return;
-    x.setTransform(0.25, 0, 0, 0.25, cv.width / 2, cv.height - 8);
+    const s = Math.min(0.25, (cv.height - 16) / ((A.ANIMALS[kind] && A.ANIMALS[kind].h) || 360));
+    x.setTransform(s, 0, 0, s, cv.width / 2, cv.height - 8);
     A.drawAnimal(x, kind, 0, 0, 1, 8000, false);
   }
   // 信的內容一個字一個字打出來；點一下信紙可以直接看完。版面先用看不見的整封信撐好，打字時不會跳動
@@ -652,7 +656,8 @@
     const cv = $('#noteAnimal'), x = cv.getContext('2d');
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.clearRect(0, 0, cv.width, cv.height);
-    x.setTransform(0.5, 0, 0, 0.5, cv.width / 2, cv.height - 10);
+    const s = Math.min(0.5, (cv.height - 24) / ((A.ANIMALS[o.kind] && A.ANIMALS[o.kind].h) || 360));
+    x.setTransform(s, 0, 0, s, cv.width / 2, cv.height - 10);
     A.drawAnimal(x, o.kind, 0, 0, 1, 8000, false);
     m._onClose = () => { if (noteTyping) noteTyping.stop(); if (onClose) onClose(); };
     openModal(m);
@@ -1526,7 +1531,7 @@
       $('#studio').classList.add('playing');
       const cap = this.caption();
       // 狗狗的圖載好了才讓牠走進來
-      A.ready().then(() => this.busy && this.stage.arrive(pick.animals, () => {
+      A.ready(pick.animals).then(() => this.busy && this.stage.arrive(pick.animals, () => {
         this.busy = false;
         this.done = { pick: pick, tree: tree, cap: cap, resultShown: false };
         const names = pick.animals.map(k => A.ANIMALS[k].name);
@@ -1722,7 +1727,7 @@
       fit();
       this.play();
     },
-    // 標題的四個詞、背景星星：都從 cover-parts.png 切出來，用百分比放在原圖的位置
+    // 標題的四個詞、背景星星：都從 cover-parts.png 切出來，用百分比放在原圖的位置；兩隻狗狗是 animal-dog.png、animal-poodle.png
     buildCover() {
       const art = $('#coverArt'), W = COVER.size[0], H = COVER.size[1], SW = COVER.sheet[0], SH = COVER.sheet[1];
       const pct = (v, t) => ((v / t) * 100).toFixed(3) + '%';
@@ -1740,6 +1745,12 @@
         e.style.setProperty('--dl', (-r() * 6).toFixed(2) + 's');
         art.appendChild(e);
       });
+      const dogs = COVER.dogs.map(d => {
+        const im = el('img', { src: d.src, alt: '', draggable: 'false', decoding: 'async' }), e = el('i', { class: 'cover-dog cover-dog-' + d.side }, [im]);
+        e.style.left = pct(d.x, W); e.style.top = pct(d.y, H); e.style.width = pct(d.w, W); e.style.height = pct(d.h, H);
+        art.appendChild(e);
+        return im;
+      });
       COVER.words.forEach(([x, y, w, h, sx, sy, sw, sh], i) => {
         const e = el('i', { class: 'cover-word' });
         place(e, x, y, w, h, sx, sy, sw, sh);
@@ -1749,7 +1760,7 @@
       const bg = $('#coverBg'), parts = new Image();
       parts.src = 'cover-parts.png';
       const ready = img => new Promise(res => { if (img.complete && img.naturalWidth) res(); else { img.addEventListener('load', res); img.addEventListener('error', res); } });
-      this.ready = Promise.all([ready(bg), ready(parts)]);
+      this.ready = Promise.all([ready(bg), ready(parts)].concat(dogs.map(ready)));
       this.ready.then(() => bg.classList.add('on'));
     },
     // 一進來：圖載好（最多等 0.9 秒）後，標題一個詞一個詞跳出來，接著是說明和按鈕
@@ -1840,7 +1851,7 @@
       this.sync();
       $('#studio').hidden = true;
       $('#welcome').hidden = false;
-      this.theme('#8a0b15');
+      this.theme('#920b16');
       this.skyKey = '';
       this.fit();
       this.play();

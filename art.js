@@ -1066,78 +1066,45 @@
   };
 
 
-  // ---------- 小動物（坐姿，腳底在 0,0） ----------
-  // 狗狗是作者自己畫的（dog.png）：ax、ay 是圖上腳底的位置，h 是頭頂到腳底的像素；畫出來 DOG_H 單位高
-  const DOG = { src: 'dog.png', ax: 161.7, ay: 449.4, h: 431.4 }, DOG_H = 330;
-  const dogImg = typeof Image === 'undefined' ? null : new Image();
-  const dogLoaded = new Promise(res => { if (!dogImg) return res(); dogImg.onload = dogImg.onerror = () => res(); });
-  if (dogImg) {
-    let base = '';
-    try { base = (global.document && global.document.currentScript && global.document.currentScript.src) || global.location.href; } catch (e) { }
-    try { dogImg.src = new URL(DOG.src, base).href; } catch (e) { dogImg.src = DOG.src; }
+  // ---------- 小動物：都是作者畫的圖（animal-*.png），腳底在 0,0 ----------
+  // ax、ay：圖上腳底中間的位置；top：圖上最上面的位置；h：畫出來從頭頂到腳底的高度（場景單位）
+  const ANIMAL_ART = {
+    dog: { name: '白貴賓', src: 'animal-dog.png', ax: 201.3, ay: 597, top: 3, h: 390 },
+    poodle: { name: '紅貴賓', src: 'animal-poodle.png', ax: 174.5, ay: 598, top: 3, h: 390 },
+    shiba: { name: '柴犬', src: 'animal-shiba.png', ax: 149.2, ay: 597, top: 3, h: 370 },
+    bear: { name: '小熊', src: 'animal-bear.png', ax: 170.0, ay: 597, top: 3, h: 360 },
+    cat: { name: '小貓', src: 'animal-cat.png', ax: 151.6, ay: 597, top: 3, h: 370 },
+    bunny: { name: '小兔子', src: 'animal-bunny.png', ax: 143.4, ay: 598, top: 2, h: 380 },
+    penguin: { name: '企鵝', src: 'animal-penguin.png', ax: 218.1, ay: 598, top: 3, h: 340 }
+  };
+  let artBase = '';
+  try { artBase = (global.document && global.document.currentScript && global.document.currentScript.src) || global.location.href; } catch (e) { }
+  const animalImgs = {}, animalLoads = {};
+  // 要用到那隻才載入那隻的圖
+  function loadAnimal(kind) {
+    if (animalLoads[kind]) return animalLoads[kind];
+    const a = ANIMAL_ART[kind];
+    if (!a || typeof Image === 'undefined') return (animalLoads[kind] = Promise.resolve());
+    const im = new Image();
+    animalImgs[kind] = im;
+    animalLoads[kind] = new Promise(res => { im.onload = im.onerror = () => res(); });
+    try { im.src = new URL(a.src, artBase).href; } catch (e) { im.src = a.src; }
+    return animalLoads[kind];
   }
-  const ANIMALS = {
-    bear: { name: '小熊', draw(ctx, seed) {
-      const col = '#9c5b34', light = '#e7bf92';
-      paint(ctx, [circle(-62, -262, 30), circle(62, -262, 30)], col, seed, { tex: false });
-      dot(ctx, -62, -262, 14, light, seed + 1); dot(ctx, 62, -262, 14, light, seed + 2);
-      paint(ctx, [ellipse(0, -88, 98, 92), circle(0, -205, 82), ellipse(-54, -14, 38, 24), ellipse(54, -14, 38, 24)], col, seed + 3, { tex: { alpha: 0.15, angle: 1.3 } });
-      paint(ctx, ellipse(0, -80, 56, 52), light, seed + 4, { tex: false });
-      paint(ctx, ellipse(0, -180, 38, 28), light, seed + 5, { tex: false });
-      dot(ctx, -30, -214, 8, C.ink, seed + 6); dot(ctx, 30, -214, 8, C.ink, seed + 7);
-      dot(ctx, 0, -190, 13, '#3b2416', seed + 8);
-      ctx.save(); ctx.globalAlpha *= 0.7; dot(ctx, -55, -184, 13, C.pink, seed + 9); dot(ctx, 55, -184, 13, C.pink, seed + 10); ctx.restore();
-    } },
-    dog: { name: '狗狗', draw(ctx) {
-      if (!dogImg || !dogImg.complete || !dogImg.naturalWidth) return;
-      const k = DOG_H / DOG.h;
+  function animalReady(kind) { const im = animalImgs[kind]; return !!(im && im.complete && im.naturalWidth); }
+  const ANIMALS = {};
+  Object.keys(ANIMAL_ART).forEach(kind => {
+    const a = ANIMAL_ART[kind];
+    ANIMALS[kind] = { name: a.name, h: a.h, draw(ctx) {
+      if (!animalReady(kind)) { loadAnimal(kind); return; }
+      const im = animalImgs[kind], k = a.h / (a.ay - a.top);
       ctx.save();
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(dogImg, -DOG.ax * k, -DOG.ay * k, dogImg.naturalWidth * k, dogImg.naturalHeight * k);
+      ctx.drawImage(im, -a.ax * k, -a.ay * k, im.naturalWidth * k, im.naturalHeight * k);
       ctx.restore();
-    } },
-    cat: { name: '小貓', draw(ctx, seed) {
-      const col = '#f2a24a', dark = '#d07c2a';
-      line(ctx, quad([80, -40], [150, -60], [128, -150]), 22, col, seed);
-      paint(ctx, [orient([[-76, -230], [-60, -318], [-18, -262]]), orient([[76, -230], [60, -318], [18, -262]])], col, seed + 1, { tex: false });
-      paint(ctx, [orient([[-62, -244], [-56, -296], [-32, -262]]), orient([[62, -244], [56, -296], [32, -262]])], '#f7b9c9', seed + 2, { tex: false });
-      const body = paint(ctx, [ellipse(0, -84, 90, 86), ellipse(0, -205, 86, 74), ellipse(-48, -12, 32, 20), ellipse(48, -12, 32, 20)], col, seed + 3, { tex: false });
-      ctx.save(); clipTo(ctx, body);
-      [[-20, -270, -14, -236], [0, -274, 0, -238], [20, -270, 14, -236], [-90, -90, -50, -84], [90, -90, 50, -84], [-88, -60, -54, -56], [88, -60, 54, -56]].forEach(([a, b, c, d], i) => line(ctx, [[a, b], [c, d]], 10, dark, seed + 10 + i));
-      ctx.restore();
-      paint(ctx, ellipse(0, -76, 48, 46), '#fff3e0', seed + 4, { tex: false });
-      dot(ctx, -30, -206, 8, C.ink, seed + 5); dot(ctx, 30, -206, 8, C.ink, seed + 6);
-      paint(ctx, orient([[-10, -188], [10, -188], [0, -176]]), '#e86a7a', seed + 7, { tex: false, wob: 0.4 });
-      [[-36, -180, -86, -186], [-36, -172, -84, -166], [36, -180, 86, -186], [36, -172, 84, -166]].forEach(([a, b, c, d], i) => line(ctx, [[a, b], [c, d]], 3, '#7a4a2a', seed + 20 + i));
-      ctx.save(); ctx.globalAlpha *= 0.6; dot(ctx, -52, -180, 12, C.pink, seed + 8); dot(ctx, 52, -180, 12, C.pink, seed + 9); ctx.restore();
-    } },
-    penguin: { name: '企鵝', draw(ctx, seed) {
-      paint(ctx, [ellipse(-40, -8, 34, 16), ellipse(40, -8, 34, 16)], C.orange, seed, { tex: false });
-      paint(ctx, [ellipse(0, -140, 104, 140), ellipse(-96, -120, 24, 64, 0.35), ellipse(96, -120, 24, 64, -0.35)], '#2b3552', seed + 1, { tex: { alpha: 0.15, color: '#5a6a90' } });
-      paint(ctx, [ellipse(0, -100, 74, 92), ellipse(-30, -200, 36, 34), ellipse(30, -200, 36, 34)], '#fffaf2', seed + 2, { tex: false });
-      dot(ctx, -28, -206, 8, C.ink, seed + 3); dot(ctx, 28, -206, 8, C.ink, seed + 4);
-      paint(ctx, orient([[-16, -186], [16, -186], [0, -164]]), C.orange, seed + 5, { tex: false, wob: 0.5 });
-      paint(ctx, roundRect(-78, -156, 156, 26, 13), C.red, seed + 6, { tex: false });
-      paint(ctx, roundRect(30, -148, 30, 62, 12), C.red, seed + 7, { tex: false });
-      ctx.save(); ctx.globalAlpha *= 0.7; dot(ctx, -54, -178, 12, C.pink, seed + 8); dot(ctx, 54, -178, 12, C.pink, seed + 9); ctx.restore();
-    } },
-    deer: { name: '小鹿', draw(ctx, seed) {
-      const col = '#b5743f', ant = '#7a4a2a';
-      [-1, 1].forEach((d, i) => {
-        line(ctx, [[d * 40, -262], [d * 62, -330], [d * 50, -372]], 13, ant, seed + i);
-        line(ctx, [[d * 58, -318], [d * 100, -344]], 11, ant, seed + 2 + i);
-        line(ctx, [[d * 56, -350], [d * 80, -386]], 10, ant, seed + 4 + i);
-      });
-      paint(ctx, [ellipse(-86, -232, 30, 14, 0.4), ellipse(86, -232, 30, 14, -0.4)], col, seed + 6, { tex: false });
-      paint(ctx, [ellipse(0, -86, 92, 88), circle(0, -205, 76), ellipse(-50, -12, 34, 20), ellipse(50, -12, 34, 20)], col, seed + 7, { tex: { alpha: 0.14, angle: 1.3 } });
-      paint(ctx, ellipse(0, -78, 50, 48), '#ecc79c', seed + 8, { tex: false });
-      paint(ctx, ellipse(0, -176, 42, 30), '#ecc79c', seed + 9, { tex: false });
-      dot(ctx, -28, -214, 8, C.ink, seed + 10); dot(ctx, 28, -214, 8, C.ink, seed + 11);
-      dot(ctx, 0, -186, 17, '#e2392f', seed + 12);
-      dot(ctx, -6, -192, 5, '#ff9c92', seed + 13);
-    } }
-  };
+    } };
+  });
   const GIFT_COLORS = [['#e2473b', '#f6c945'], ['#3e7fd4', '#f38fc4'], ['#f6c945', '#e2473b'], ['#4caf62', '#fffaf0'], ['#f38fc4', '#fffaf0'], ['#8a6cc8', '#ffe58a']];
   function gift(ctx, x, y, s, ci, seed) {
     const [box, rib] = GIFT_COLORS[ci % GIFT_COLORS.length];
@@ -1179,29 +1146,31 @@
   }
 
   // ---------- 動物挑選規則 ----------
-  // 誰會來：五種小動物隨機來（狗狗機率高一點點）；背景選貓咪樂園時是小貓。每隻有幾句自己的來意（後面會接「，還帶了一份禮物給你！」）
+  // 誰會來：七隻小動物隨機來；背景選貓咪樂園時是小貓。每隻有幾句自己的來意（後面會接「，還帶了一份禮物給你！」）
   const STORIES = {
-    dog: ['狗狗一路搖著尾巴跑來，說也想跟你一起過聖誕節', '狗狗聞了聞你的樹，開心得轉了三圈', '狗狗跑了好遠好遠，就是想第一個來看你的樹',
-      '白白的狗狗踩著雪跑來，差點跟雪地分不出來', '狗狗看到你的樹亮晶晶的，尾巴搖個不停', '狗狗說聖誕節最想見的就是你，一大早就出門了',
-      '狗狗在樹下偷偷等了好久，就想看你開心的樣子', '狗狗把蓬蓬的尾巴梳得漂漂亮亮，特地來找你'],
-    cat: ['小貓在屋頂上散步，被你的樹吸引，輕輕跳了下來', '小貓說這是牠今年看過最可愛的一棵樹', '小貓追著一顆滾來滾去的彩球，一路追到了你的樹下'],
-    bear: ['小熊冬眠到一半醒來，聞到聖誕節的味道就跑來了', '小熊在森林裡散步，看到你的樹亮晶晶，就循著光找過來了', '小熊說牠找了一整年，終於找到最想一起過聖誕節的樹'],
-    deer: ['小鹿看到你的樹在雪地裡閃閃發亮，忍不住停下腳步', '小鹿在雪地裡跑了好遠，就為了來看你的聖誕樹', '小鹿說你的樹好亮，牠在很遠的山上就看到了'],
-    penguin: ['企鵝從南極搭了好久的船，就為了來看你的聖誕樹', '企鵝一搖一擺地走來，說這裡比南極還溫暖', '企鵝滑著冰一路溜過來，差點撞到你的樹']
+    dog: ['白貴賓一路搖著尾巴跑來，說也想跟你一起過聖誕節', '白貴賓聞了聞你的樹，開心得轉了三圈', '白貴賓跑了好遠好遠，就是想第一個來看你的樹',
+      '白白的貴賓踩著雪跑來，差點跟雪地分不出來', '白貴賓穿上聖誕樹裝，說要跟你的樹比比看誰比較可愛', '白貴賓說聖誕節最想見的就是你，一大早就出門了',
+      '白貴賓在樹下偷偷等了好久，就想看你開心的樣子', '白貴賓把蓬蓬的尾巴梳得漂漂亮亮，特地來找你'],
+    poodle: ['紅貴賓圍上最喜歡的圍巾，頭上還頂著一棵小小的樹來找你', '紅貴賓說牠頭上的小樹，也想跟你的樹交朋友', '紅貴賓捲捲的毛沾滿了雪花，一路跑來看你'],
+    shiba: ['柴犬戴上聖誕帽、打好領結，特地來找你', '柴犬看到你的樹，捲捲的尾巴開心地搖個不停', '柴犬在附近散步，被你的樹吸引，忍不住多看了好幾眼'],
+    bear: ['小熊冬眠到一半醒來，聞到聖誕節的味道就跑來了', '小熊在森林裡散步，看到你的樹亮晶晶，就循著光找過來了', '小熊穿上最喜歡的聖誕毛衣，說一定要穿給你看'],
+    cat: ['小貓在屋頂上散步，被你的樹吸引，輕輕跳了下來', '小貓說這是牠今年看過最可愛的一棵樹', '小貓戴上聖誕帽、穿上毛衣，暖呼呼地來找你'],
+    bunny: ['小兔子豎起長長的耳朵，聽說這裡有一棵超可愛的樹', '小兔子一蹦一跳地跑來，說想跟你一起過聖誕節', '小兔子繫上紅色蝴蝶結，特地打扮好來看你的樹'],
+    penguin: ['企鵝從南極搭了好久的船，就為了來看你的聖誕樹', '企鵝戴上毛帽和手套，一搖一擺地走來，說這裡比南極還溫暖', '企鵝滑著冰一路溜過來，差點撞到你的樹']
   };
   const CAT_LAND = '貓咪樂園的小貓派代表來看你的樹';
   // 特別的故事：樹符合這些樣子時，有機會換成這些（不是每次都會發生）
   function specialStories(tree) {
     const out = [], has = k => tree.items.some(it => it.k === k);
     if (tree.base === 'snowman') out.push(['penguin', '企鵝看到雪人，以為遇到了老朋友']);
-    if (tree.topper === 'bell' || has('bell')) out.push(['deer', '小鹿聽到叮叮噹噹的鈴鐺聲，開心地循著聲音找過來']);
+    if (tree.topper === 'bell' || has('bell')) out.push(['bunny', '小兔子聽到叮叮噹噹的鈴鐺聲，豎起耳朵循著聲音找過來']);
     if (has('coin') || has('gummy')) out.push(['bear', '小熊聞到甜甜的香味，忍不住跑過來了']);
-    if (!tree.items.length && tree.garland === 'none' && tree.lights === 'none' && tree.topper === 'none') out.push(['dog', '狗狗說：簡簡單單的樹，也好美']);
+    if (!tree.items.length && tree.garland === 'none' && tree.lights === 'none' && tree.topper === 'none') out.push(['dog', '白貴賓說：簡簡單單的樹，也好美']);
     return out;
   }
   const SPECIAL_CHANCE = 0.45;
-  // 平常的機率（比重）：狗狗 1.6，其他各 1；上一次來過的那隻，這次比重只剩三成，比較不會連續同一隻
-  const ANIMAL_WEIGHTS = [['cat', 1], ['bear', 1], ['deer', 1], ['penguin', 1], ['dog', 1.6]];
+  // 平常的機率（比重）：七隻一樣；上一次來過的那隻，這次比重只剩三成，比較不會連續同一隻
+  const ANIMAL_WEIGHTS = [['cat', 1], ['bear', 1], ['bunny', 1], ['penguin', 1], ['shiba', 1], ['poodle', 1], ['dog', 1]];
   const LAST_WEIGHT = 0.3;
   function pickAnimals(tree, rand, last) {
     tree = clean(tree);
@@ -1534,7 +1503,9 @@
     gift, giftBase, giftLid, hearts, lightBulbs, bulbGlow, bulbBody, dot, paint, ellipse, circle, face, snowFace,
     drawFaces, faceAnchors, faceHits, faceRange,
     BALL_R, setBallPhoto, ballPhoto, drawPhotoBall, drawParcel, specialStories, ANIMAL_WEIGHTS,
-    ready() { return dogLoaded; },
+    // 等這幾隻小動物的圖載好（沒指定就不用等）
+    ready(kinds) { return Promise.all((kinds || []).map(loadAnimal)); },
+    animalReady, loadAnimal,
     area(tree) { const b = BASES[clean(tree).base]; return b.shapes(); },
     stickerRadius(k) { const s = STICKERS[k]; return (s && s.r) || 54; }
   };
