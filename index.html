@@ -165,12 +165,13 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 .pane-head h2{font-size:17px;flex:1}
 .pane-head small{color:var(--ink2);font-size:13px}
 /* 底部五個分頁：選到的用淡杏色圓角矩形托住，圖示保持原本顏色 */
-.tabbar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:2px 6px 4px}
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:2px 6px 4px}
 .tabbar button{position:relative;isolation:isolate;border:0;background:none;display:grid;justify-items:center;align-content:center;gap:1px;padding:5px 0 4px;font-size:12.5px;line-height:1.2;color:var(--cocoa);cursor:pointer;min-height:60px;border-radius:12px}
 .tabbar button::before{content:"";position:absolute;inset:2px 3px;border-radius:12px;background:var(--apricot);opacity:0;z-index:-1;transition:opacity .15s}
 .tabbar button[aria-selected=true]{color:var(--brick);-webkit-text-stroke:.3px currentColor}
 .tabbar button[aria-selected=true]::before{opacity:1}
 .tabbar .ico,.tabbar svg{width:32px;height:32px}
+.tabbar .ico-check{filter:brightness(1.22) saturate(1.08)}
 .hscroll{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 8px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(66,42,35,.25) transparent}
 .hscroll::-webkit-scrollbar{height:5px}.hscroll::-webkit-scrollbar-thumb{background:rgba(66,42,35,.22);border-radius:3px}
 .hscroll>*{flex:none;scroll-snap-align:start}
@@ -201,6 +202,8 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 /* 分類（星星閃亮…、場景/純色/照片、彩帶/燈串…）：同一個元件。選到的只在文字後面墊一塊奶油黃圓角矩形 */
 .seg-row{display:flex;align-items:center;gap:6px;margin:-6px 0 4px}
 .seg-row .seg{flex:1;margin:0}
+.seg.seg-5 button{padding:0 12px}
+@media (max-width:350px){.seg.seg-5 button{padding:0 8px}}
 .count{flex:none;color:var(--ink2);font-size:13px}
 .seg{display:flex;gap:2px;margin:-6px 0 4px;overflow-x:auto;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
@@ -324,14 +327,19 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
       </section>
       <section class="pane" id="pane-stickers" role="tabpanel" aria-labelledby="tab-stickers" hidden>
         <div class="seg-row">
-          <div class="seg" role="tablist" aria-label="吊飾、樹頂、表情" id="stickerSeg">
+          <div class="seg seg-5" role="tablist" aria-label="吊飾、樹頂、燈串、彩帶、表情" id="stickerSeg">
             <button type="button" role="tab" data-sub="ornament" aria-selected="true">吊飾</button>
             <button type="button" role="tab" data-sub="topper" aria-selected="false">樹頂</button>
+            <button type="button" role="tab" data-sub="lights" aria-selected="false">燈串</button>
+            <button type="button" role="tab" data-sub="garland" aria-selected="false">彩帶</button>
             <button type="button" role="tab" data-sub="face" aria-selected="false">表情</button>
           </div>
           <small class="count" id="itemCount" aria-label="樹上的吊飾數量">0 / 60</small>
         </div>
+        <div class="cloth" data-subpane="ornament"><div class="sticker-grid" id="stickerGrid"></div></div>
         <div class="hscroll" data-subpane="topper" id="topperRow" hidden></div>
+        <div class="hscroll" data-subpane="lights" id="lightsRow" hidden></div>
+        <div class="hscroll" data-subpane="garland" id="garlandRow" hidden></div>
         <div data-subpane="face" hidden>
           <div class="hscroll" id="faceRow"></div>
           <div class="nudge" id="facePad">
@@ -344,15 +352,6 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
           </div>
           <p class="hint">也可以在樹上按住表情直接拖曳，不會超出樹的範圍。</p>
         </div>
-        <div class="cloth" data-subpane="ornament"><div class="sticker-grid" id="stickerGrid"></div></div>
-      </section>
-      <section class="pane" id="pane-deco" role="tabpanel" aria-labelledby="tab-deco" hidden>
-        <div class="seg" role="tablist" aria-label="彩帶、燈串" id="decoSeg">
-          <button type="button" role="tab" data-sub="garland" aria-selected="true">彩帶</button>
-          <button type="button" role="tab" data-sub="lights" aria-selected="false">燈串</button>
-        </div>
-        <div class="hscroll" data-subpane="garland" id="garlandRow"></div>
-        <div class="hscroll" data-subpane="lights" id="lightsRow" hidden></div>
       </section>
       <section class="pane" id="pane-bg" role="tabpanel" aria-labelledby="tab-bg" hidden>
         <div class="seg" role="tablist" aria-label="場景、純色、照片" id="bgSeg">
@@ -401,8 +400,7 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
     <nav class="tabbar" role="tablist" aria-label="裝飾選項" id="tabbar">
       <button type="button" role="tab" id="tab-base" data-tab="base" aria-selected="true" aria-controls="pane-base"><i class="ico ico-tree" aria-hidden="true"></i>基底</button>
       <button type="button" role="tab" id="tab-stickers" data-tab="stickers" aria-selected="false" aria-controls="pane-stickers"><i class="ico ico-bauble" aria-hidden="true"></i>裝飾</button>
-      <button type="button" role="tab" id="tab-deco" data-tab="deco" aria-selected="false" aria-controls="pane-deco"><i class="ico ico-deco" aria-hidden="true"></i>彩帶燈串</button>
-      <button type="button" role="tab" id="tab-bg" data-tab="bg" aria-selected="false" aria-controls="pane-bg"><i class="ico ico-photo" aria-hidden="true"></i>背景</button>
+      <button type="button" role="tab" id="tab-bg" data-tab="bg" aria-selected="false" aria-controls="pane-bg"><i class="ico ico-deco" aria-hidden="true"></i>背景</button>
       <button type="button" role="tab" id="tab-done" data-tab="done" aria-selected="false" aria-controls="pane-done"><i class="ico ico-check" aria-hidden="true"></i>完成</button>
     </nav>
   </div>

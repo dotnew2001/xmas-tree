@@ -50,7 +50,8 @@
 - 背景場景：scenes.js（每個場景有名字、地面種類、字的顏色和畫法）；插畫背景是最上面的 `imageScene(...)` 那幾行，換圖片就改檔名
 - 背景調暗多少：art.js 的 `BACK_DIM`（`a` 是深淺，0 就是不調暗）；純色背景不會調暗，選背景的小圖也保持原本的亮度
 - 基底、貼紙、小動物：art.js 的 `BASES`、`STICKERS`、`ANIMALS`
-- 「裝飾」分頁分成吊飾、樹頂、表情（一打開是吊飾）；吊飾的排列順序在 app.js 的 `ORNAMENT_ORDER`
+- 下面的分頁：基底、裝飾、背景、完成。「裝飾」裡分成吊飾、樹頂、燈串、彩帶、表情（一打開是吊飾）；吊飾的排列順序在 app.js 的 `ORNAMENT_ORDER`
+- 「完成」勾勾的顏色：index.html 的 `.tabbar .ico-check`（用 brightness 調亮）
 - 彩帶和燈串掛在哪裡：art.js 每個基底裡的 `garland`、`lights`（兩個數字是左右兩端的高度）
 - 彩帶粗細：art.js 的 `RIBBON`
 - 誰會來送禮：art.js 的 `pickAnimals`（平常是狗狗，貓咪樂園背景是小貓）、`specialStories`（雪人基底→企鵝、鈴鐺→小鹿、巧克力金幣或小熊軟糖→小熊、什麼都沒放→狗狗，機率在 `SPECIAL_CHANCE`）；每隻說的話在 `STORIES`
