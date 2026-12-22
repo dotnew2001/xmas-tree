@@ -464,23 +464,21 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 @keyframes wiggle{0%,78%,100%{transform:rotate(0)}82%{transform:rotate(-3deg)}86%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}94%{transform:rotate(1.5deg)}}
 @keyframes parcelOpen{0%{transform:scale(1)}30%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(.2) rotate(10deg);opacity:0}}
 /* 牛牛的神秘禮物：蓋子飛走、照片從盒子裡跳出來 */
-.mystery-stage{position:relative;display:grid;place-items:center;width:min(300px,80vw,calc(54dvh * .94));aspect-ratio:.94;margin:2px 0}
-.mystery-stage::before{content:"";position:absolute;left:-20%;top:50%;width:140%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,229,150,.5),rgba(255,229,150,0));opacity:0;transition:opacity .8s ease;pointer-events:none}
+.mystery-stage{position:relative;display:grid;place-items:center;width:min(300px,80vw,calc(54vh * .8));width:min(300px,80vw,calc(54dvh * .8));aspect-ratio:.8;margin:2px 0}
+.mystery-stage::before{content:"";position:absolute;left:-20%;top:50%;width:140%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,229,150,.5),rgba(255,229,150,0));opacity:.45;transition:opacity .8s ease;pointer-events:none}
 .mystery-modal.opened .mystery-stage::before{opacity:1}
 .mystery-gift,.mystery-photo{grid-area:1/1}
-.mystery-gift{position:relative;width:92%}
-.mystery-gift canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mystery-gift.opening{animation:none}
-.mystery-gift.opening .m-lid{animation:lidOff .6s cubic-bezier(.25,.8,.4,1) forwards}
-.mystery-gift.opening .m-box{animation:boxGo .55s .2s ease-in forwards}
-@keyframes lidOff{30%{transform:translateY(-9%) rotate(-5deg)}100%{transform:translate(24%,-46%) rotate(28deg);opacity:0}}
-@keyframes boxGo{30%{transform:scale(1.05,.95)}100%{transform:translateY(6%) scale(.72);opacity:0}}
+.mystery-gift{position:relative;width:auto;height:calc(min(375px,100vw,54vh) * .96);height:calc(min(375px,100vw,54dvh) * .96);aspect-ratio:536/1000;transform-origin:50% 80%;animation:parcelIn .6s cubic-bezier(.2,1.3,.4,1) both,niuHop 3s 1.2s ease-in-out infinite}
+.mystery-gift img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.mystery-gift.opening{animation:niuOpen .6s ease-in forwards}
+@keyframes niuHop{0%,64%,100%{transform:none}72%{transform:translateY(-9px)}80%{transform:none}86%{transform:translateY(-4px)}92%{transform:none}}
+@keyframes niuOpen{25%{transform:translateY(-6%) scale(1.03)}50%{transform:scale(1.04,.96)}100%{transform:translateY(8%) scale(.82);opacity:0}}
 .mystery-photo{position:relative;width:100%;margin:0;padding:9px;background:#fffdf6;border-radius:5px 8px 6px 9px;box-shadow:0 14px 34px rgba(0,0,0,.38);transform:rotate(-2deg);animation:photoOut .75s cubic-bezier(.2,1.25,.4,1) both}
 .mystery-photo::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:26px;margin-left:-46px;background:rgba(246,201,69,.85);transform:rotate(3deg);border-radius:3px}
 .mystery-photo img{display:block;width:100%;height:auto;border-radius:3px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 @keyframes photoOut{from{transform:translateY(24%) scale(.18) rotate(10deg);opacity:0}40%{opacity:1}to{transform:rotate(-2deg);opacity:1}}
 .tw{position:absolute;width:20px;height:20px;background:#ffe58a;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;pointer-events:none}
-.tw:nth-of-type(1){left:-8%;top:8%}.tw:nth-of-type(2){right:-7%;top:-2%;width:26px;height:26px}.tw:nth-of-type(3){right:-9%;top:56%;width:16px;height:16px}.tw:nth-of-type(4){left:-6%;top:74%;width:24px;height:24px}.tw:nth-of-type(5){left:46%;top:-9%;width:14px;height:14px}
+.tw:nth-of-type(1){left:-8%;top:14%}.tw:nth-of-type(2){right:-7%;top:4%;width:26px;height:26px}.tw:nth-of-type(3){right:-9%;top:58%;width:16px;height:16px}.tw:nth-of-type(4){left:-6%;top:76%;width:24px;height:24px}.tw:nth-of-type(5){left:46%;top:-2%;width:14px;height:14px}
 .mystery-modal.opened .tw{animation:twinkleGift 1.9s ease-in-out infinite}
 .mystery-modal.opened .tw:nth-of-type(2){animation-delay:.5s}.mystery-modal.opened .tw:nth-of-type(3){animation-delay:1.1s}.mystery-modal.opened .tw:nth-of-type(4){animation-delay:.8s}.mystery-modal.opened .tw:nth-of-type(5){animation-delay:1.4s}
 @keyframes twinkleGift{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
@@ -557,14 +555,13 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
   </div>
 </div>
 
-<!-- 看完信按「收下了」之後：牛牛送的神秘禮物，點禮物盒打開是一張照片（gift.jpg） -->
+<!-- 看完信按「收下了」之後：牛牛抱著神秘禮物出現（niuniu-gift.png），點一下打開是一張照片（gift.jpg） -->
 <div class="modal parcel-modal mystery-modal" id="mysteryModal" role="dialog" aria-modal="true" aria-labelledby="mysteryTitle" data-sticky hidden>
   <div class="parcel-box">
     <p class="parcel-title" id="mysteryTitle">牛牛送你的神秘禮物</p>
     <div class="mystery-stage">
       <button type="button" class="parcel mystery-gift" id="mysteryBtn" aria-label="打開牛牛送你的神秘禮物" data-autofocus>
-        <canvas class="m-box" id="mysteryBox" width="600" height="640" aria-hidden="true"></canvas>
-        <canvas class="m-lid" id="mysteryLid" width="600" height="640" aria-hidden="true"></canvas>
+        <img id="mysteryNiu" alt="" width="536" height="1000" draggable="false">
       </button>
       <figure class="mystery-photo" id="mysteryPhoto" hidden><img id="mysteryImg" alt="牛奶蜜蜜戴著聖誕帽，祝你聖誕快樂" width="975" height="1038"></figure>
       <i class="tw" aria-hidden="true"></i><i class="tw" aria-hidden="true"></i><i class="tw" aria-hidden="true"></i><i class="tw" aria-hidden="true"></i><i class="tw" aria-hidden="true"></i>

@@ -685,30 +685,20 @@
     openModal(m);
   }
 
-  // ---------- 牛牛送的神秘禮物：看完信按「收下了」之後出現，點禮物盒打開是一張照片 ----------
-  const MYSTERY_PHOTO = 'gift.jpg';
+  // ---------- 牛牛送的神秘禮物：看完信按「收下了」之後，牛牛抱著禮物出現，點一下打開是一張照片 ----------
+  const MYSTERY_PHOTO = 'gift.jpg', MYSTERY_NIU = 'niuniu-gift.png';
   let mysteryPre = null, mysteryRun = 0, mysteryTimers = [];
   function preloadMystery() {
-    if (!mysteryPre && typeof Image !== 'undefined') { mysteryPre = new Image(); mysteryPre.src = MYSTERY_PHOTO; }
+    if (mysteryPre || typeof Image === 'undefined') return;
+    mysteryPre = [MYSTERY_NIU, MYSTERY_PHOTO].map(src => { const im = new Image(); im.src = src; return im; });
   }
   function showMystery(onDone) {
     const run = ++mysteryRun;
     mysteryTimers.forEach(clearTimeout);
     mysteryTimers = [];
     const m = $('#mysteryModal'), btn = $('#mysteryBtn'), photo = $('#mysteryPhoto'), img = $('#mysteryImg'), hint = $('#mysteryHint'), ok = $('#mysteryOk');
-    const draw = () => [['#mysteryBox', A.drawMysteryBox], ['#mysteryLid', A.drawMysteryLid]].forEach(([id, fn]) => {
-      const cv = $(id), x = cv.getContext('2d');
-      x.setTransform(1, 0, 0, 1, 0, 0);
-      x.clearRect(0, 0, cv.width, cv.height);
-      fn(x, 91);
-    });
-    if (!btn.dataset.drawn) {
-      draw();
-      const ready = !document.fonts || !document.fonts.check || document.fonts.check('700 48px Gaegu');
-      if (ready) btn.dataset.drawn = '1';
-      else loadFonts('').then(() => { draw(); btn.dataset.drawn = '1'; });
-    }
     preloadMystery();
+    if (!$('#mysteryNiu').getAttribute('src')) $('#mysteryNiu').src = MYSTERY_NIU;
     if (!img.getAttribute('src')) img.src = MYSTERY_PHOTO;
     m.classList.remove('opened');
     btn.classList.remove('opening');
@@ -739,7 +729,7 @@
     };
     btn.onclick = open;
     m._open = () => { if (!opened) open(); else if (!ok.hidden) closeModal(m); };
-    m._nudge = () => { if (!opened && btn.animate && !REDUCE) btn.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(4deg)' }, { transform: 'rotate(-2deg)' }, { transform: 'rotate(0)' }], { duration: 560 }); };
+    m._nudge = () => { if (!opened && btn.animate && !REDUCE) btn.animate([{ transform: 'none' }, { transform: 'translateY(-12px)' }, { transform: 'none' }, { transform: 'translateY(-5px)' }, { transform: 'none' }], { duration: 560, easing: 'ease-out' }); };
     m._onClose = () => { mysteryTimers.forEach(clearTimeout); mysteryTimers = []; if (onDone) onDone(); };
     openModal(m);
   }

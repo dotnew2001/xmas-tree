@@ -2,7 +2,7 @@
 
 給手機用的聖誕樹小網站。首頁是「DRESS UP YOUR TREE」紅底主視覺（星星會慢慢閃，標題一個詞一個詞跳出來，電腦和平板也會蓋滿整個畫面）。進去後選一個基底（松樹、甜筒、可麗露塔、奶油餅乾、可頌塔、布丁、雪人、吐司⋯），掛上星星、糖果、甜點、彩帶和會一閃一閃的燈串，還能自己拍照做成「客製化彩球」，再換上喜歡的背景：星空城市、雪人廣場、狗狗小鎮、貓咪樂園 4 張插畫，月光雪地、雪山小屋 2 個場景，自由選的顏色，或是自己拍的照片。
 
-「完成」頁可以寫名字和一句話，也可以關掉上方的 Merry Christmas，或下方的「ＸＸＸ的聖誕樹」。按「完成」時會先問要不要把樹存成 1080 × 1920 的直式圖片。送出後，通常是作者自己畫的白色狗狗來送禮物（背景選貓咪樂園時換成小貓；樹符合某些樣子時，偶爾會換成企鵝、小鹿或小熊），禮物會在樹下跳，點開後會收到一個信件包裹，點包裹才會打開裡面寫著鼓勵或聖誕祝福的信。看完信按「收下了」，還會收到「牛牛送你的神秘禮物」，點禮物盒打開是一張照片。
+「完成」頁可以寫名字和一句話，也可以關掉上方的 Merry Christmas，或下方的「ＸＸＸ的聖誕樹」。按「完成」時會先問要不要把樹存成 1080 × 1920 的直式圖片。送出後，通常是作者自己畫的白色狗狗來送禮物（背景選貓咪樂園時換成小貓；樹符合某些樣子時，偶爾會換成企鵝、小鹿或小熊），禮物會在樹下跳，點開後會收到一個信件包裹，點包裹才會打開裡面寫著鼓勵或聖誕祝福的信。看完信按「收下了」，牛牛會抱著「神秘禮物」出現，點一下打開是一張照片。
 
 - 純前端：沒有後端、沒有資料庫，不用 Google 試算表，也不用 Apps Script
 - 做到一半的樹存在瀏覽器裡（localStorage），下次打開可以繼續做
@@ -20,6 +20,7 @@
 | scenes.js | 背景場景（4 張插畫＋2 個畫出來的場景） |
 | bg-taipei.jpg、bg-snowtown.jpg、bg-dogtown-grass.jpg、bg-cats.jpg | 4 張插畫背景（星空城市、雪人廣場、狗狗小鎮、貓咪樂園） |
 | app.js | 首頁封面、做樹、拖曳、選色、照片、客製化彩球、送禮動畫、信件包裹、神秘禮物、下載 |
+| niuniu-gift.png | 「牛牛送你的神秘禮物」：抱著禮物的牛牛（透明背景） |
 | gift.jpg | 「牛牛送你的神秘禮物」打開後的照片 |
 | og.jpg | 貼到 LINE、FB、Threads 時的預覽圖 |
 | favicon.png | 瀏覽器分頁的小圖示（狗狗） |
@@ -34,7 +35,7 @@
 第一次設定時做過的步驟（換一個帳號或 repo 名稱時再做一次）：
 
 1. 右上角「+」→「New repository」，名稱填 `xmas-tree`，選「Public」，按「Create repository」。
-2. 點「uploading an existing file」，把上面 16 個檔案拖進去，按「Commit changes」。
+2. 點「uploading an existing file」，把上面 17 個檔案拖進去，按「Commit changes」。
 3. 到「Settings」→ 左邊「Pages」→ Source 選「Deploy from a branch」，Branch 選「main」和「/ (root)」，按「Save」。
 4. 帳號或 repo 名稱不一樣的話，把 index.html 最上面 `og:url`、`og:image` 裡的網址也換掉，分享到 LINE、FB 時才會出現預覽圖。
 
@@ -56,7 +57,7 @@
 - 彩帶粗細：art.js 的 `RIBBON`
 - 誰會來送禮：art.js 的 `pickAnimals`（平常是狗狗，貓咪樂園背景是小貓）、`specialStories`（雪人基底→企鵝、鈴鐺→小鹿、巧克力金幣或小熊軟糖→小熊、什麼都沒放→狗狗，機率在 `SPECIAL_CHANCE`）；每隻說的話在 `STORIES`
 - 狗狗的圖：dog.png；畫出來多大在 art.js 的 `DOG_H`，站的位置在 `ANIMAL_SPOTS`
-- 神秘禮物：照片是 gift.jpg（換照片就用同樣的檔名蓋掉）；標題和按鈕的字在 index.html 的 `mysteryModal`；禮物盒的畫法在 art.js 的 `drawMysteryBox`、`drawMysteryLid`
+- 神秘禮物：抱著禮物的牛牛是 niuniu-gift.png，打開後的照片是 gift.jpg（換圖就用同樣的檔名蓋掉）；標題和按鈕的字在 index.html 的 `mysteryModal`
 
 ## 造訪人數
 
