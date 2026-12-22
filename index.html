@@ -10,11 +10,12 @@
 <meta property="og:url" content="https://dotnew2001.github.io/xmas-tree/">
 <meta property="og:image" content="https://dotnew2001.github.io/xmas-tree/og.jpg">
 <!-- ===================================================================== -->
-<title>做一棵你的聖誕樹</title>
+<title>Little Moory Xmas</title>
+<meta name="apple-mobile-web-app-title" content="Little Moory Xmas">
 <meta name="description" content="選甜筒、可頌、布丁、雪人或松樹當基底，掛上星星、糖果和燈串，換上星空城市、狗狗小鎮、貓咪樂園、雪山小屋或自己拍的照片當背景。完成後會有小動物被你的樹吸引過來送禮物，還能下載直式圖片。">
 <meta name="author" content="@dot_new">
 <meta property="og:type" content="website">
-<meta property="og:title" content="做一棵你的聖誕樹">
+<meta property="og:title" content="Little Moory Xmas">
 <meta property="og:description" content="選基底、掛裝飾、換背景，看看哪隻小動物會被你的樹吸引過來送禮物。">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -114,7 +115,7 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
     <div class="cover-sky" id="coverSky"></div>
     <div class="cover-art" id="coverArt"><img class="cover-bg" id="coverBg" src="cover.jpg" alt="" decoding="async"></div>
   </div>
-  <h1 class="sr-only" id="welTitle">Dress up your tree 做一棵你的聖誕樹</h1>
+  <h1 class="sr-only" id="welTitle">Little Moory Xmas：Dress up your tree 做一棵你的聖誕樹</h1>
   <div class="bottom wel-ui" id="welUi">
     <p class="wel-text paper-card">選一個<wbr>可愛的<wbr>基底，<wbr>掛滿<wbr>星星、<wbr>糖果<wbr>和燈串，<wbr>再換上<wbr>喜歡的<wbr>風景。<wbr>完成後，<wbr>會有<wbr>小動物<wbr>被你的樹<wbr>吸引過來<wbr>送禮物喔。</p>
     <button type="button" class="btn big" id="startBtn"><span id="startLabel">開始做我的聖誕樹</span><i class="ico ico-star4" aria-hidden="true"></i></button>
@@ -485,6 +486,7 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 .mystery-foot{display:grid;place-items:center;min-height:56px}
 .mystery-foot>*{grid-area:1/1}
 #mysteryOk{min-width:160px;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
+@media (max-width:350px){#mysteryTitle{font-size:24px}}
 .toast{position:fixed;left:0;right:0;margin:0 auto;top:calc(env(safe-area-inset-top) + 66px);background-color:var(--paper);background-image:var(--grain);color:var(--cocoa);padding:11px 20px;border-radius:12px;-webkit-mask-box-image:var(--paper9) 40 fill / 14px round;z-index:60;font-size:15px;width:max-content;max-width:min(400px,calc(100% - 32px));text-align:center;pointer-events:none;animation:pop .3s ease-out}
 </style>
 <div class="modal" id="dlModal" role="dialog" aria-modal="true" aria-labelledby="dlTitle" hidden>
@@ -558,9 +560,9 @@ h1,h2,h3{font-weight:400;line-height:1.25;margin:0}
 <!-- 看完信按「收下了」之後：牛牛抱著神秘禮物出現（niuniu-gift.png），點一下打開是一張照片（gift.jpg） -->
 <div class="modal parcel-modal mystery-modal" id="mysteryModal" role="dialog" aria-modal="true" aria-labelledby="mysteryTitle" data-sticky hidden>
   <div class="parcel-box">
-    <p class="parcel-title" id="mysteryTitle">牛牛送你的神秘禮物</p>
+    <p class="parcel-title" id="mysteryTitle">還有...牛牛的神秘禮物！</p>
     <div class="mystery-stage">
-      <button type="button" class="parcel mystery-gift" id="mysteryBtn" aria-label="打開牛牛送你的神秘禮物" data-autofocus>
+      <button type="button" class="parcel mystery-gift" id="mysteryBtn" aria-label="打開牛牛的神秘禮物" data-autofocus>
         <img id="mysteryNiu" alt="" width="536" height="1000" draggable="false">
       </button>
       <figure class="mystery-photo" id="mysteryPhoto" hidden><img id="mysteryImg" alt="牛奶蜜蜜戴著聖誕帽，祝你聖誕快樂" width="975" height="1038"></figure>

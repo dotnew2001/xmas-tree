@@ -165,8 +165,7 @@
     };
     return sc;
   }
-  S.citystars = imageScene({ key: 'img-city', file: 'bg-taipei.jpg', name: '星空城市', sky: '#133354', ground: '#91c5f3', cream: '#f9eddc', split: 470, ridge: [1365, 1385], ink: '#203a5c', sub: '#3f5f86' });
-  S.snowtown = imageScene({ key: 'img-snowtown', file: 'bg-snowtown.jpg', name: '雪人廣場', sky: '#143048', ground: '#96c6ee', cream: '#f7edda', split: 453, ridge: [1355, 1384], ink: '#203a5c', sub: '#3f5f86' });
+  S.citystars = imageScene({ key: 'img-city', file: 'bg-taipei.jpg', name: '星空城市', sky: '#151418', ground: '#496382', cream: '#fceedd', split: 470, ridge: [1366, 1387], ink: '#fff3e0', sub: '#d6e2f2' });
   S.dogtown = imageScene({ key: 'img-dogtown', file: 'bg-dogtown-grass.jpg', name: '狗狗小鎮', sky: '#153453', ground: '#9ccd77', cream: '#fbeee0', split: 452, ridge: [1384, 1405], ink: '#2e4a26', sub: '#4b6838' });
   S.catland = imageScene({ key: 'img-cats', file: 'bg-cats.jpg', name: '貓咪樂園', sky: '#935d45', ground: '#deae86', cream: '#fdf0d9', split: 436, ridge: [1379, 1407], ink: '#5a3424', sub: '#7a5040' });
 
@@ -189,6 +188,9 @@
       void r;
     }
   };
+
+  // 雪人廣場排在月光雪地後面
+  S.snowtown = imageScene({ key: 'img-snowtown', file: 'bg-snowtown.jpg', name: '雪人廣場', sky: '#143048', ground: '#96c6ee', cream: '#f7edda', split: 453, ridge: [1355, 1384], ink: '#203a5c', sub: '#3f5f86' });
 
   S.mountain = {
     name: '雪山小屋', ground: 'snow',

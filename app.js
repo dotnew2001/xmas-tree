@@ -1,4 +1,4 @@
-/* 做一棵你的聖誕樹｜手機版畫面與操作（純前端：沒有後端、沒有資料庫，照片也只留在手機裡）
+/* Little Moory Xmas｜手機版畫面與操作（純前端：沒有後端、沒有資料庫，照片也只留在手機裡）
    © 2026 @dot_new. All rights reserved. 未經同意請勿複製、轉載或改作。 */
 (function () {
   'use strict';
@@ -1761,10 +1761,12 @@
       const w = $('#welcome'), r = w.getBoundingClientRect();
       if (!r.width || !r.height) return;
       const ui = $('#welUi').getBoundingClientRect().height + 8, ratio = COVER.size[0] / COVER.size[1];
-      const bottom = (COVER.art[1] + 20) / COVER.size[1];
-      let h = Math.min(r.width / ratio, (r.height - ui) / bottom);
+      const bottom = (COVER.art[1] + 20) / COVER.size[1], titleY = COVER.words[0][1] / COVER.size[1];
+      const avail = r.height - ui, gap = Math.max(48, r.height * 0.075);   // 封面頂部到標題至少留 gap
+      let h = Math.min(r.width / ratio, avail / bottom, (avail - gap) / (bottom - titleY));
       h = Math.max(h, Math.min(r.width / ratio, r.height * 0.55));
-      const top = Math.round(Math.max(0, r.height - ui - bottom * h) * 0.4);
+      const lift = Math.max(0, gap - titleY * h);   // 標題離頂部不夠遠時，整張圖往下移
+      const top = Math.round(lift + Math.max(0, avail - lift - bottom * h) * 0.5);
       const art = $('#coverArt');
       art.style.height = Math.round(h) + 'px';
       art.style.top = top + 'px';
