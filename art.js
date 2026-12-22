@@ -1122,7 +1122,7 @@
       paint(ctx, roundRect(30, -148, 30, 62, 12), C.red, seed + 7, { tex: false });
       ctx.save(); ctx.globalAlpha *= 0.7; dot(ctx, -54, -178, 12, C.pink, seed + 8); dot(ctx, 54, -178, 12, C.pink, seed + 9); ctx.restore();
     } },
-    deer: { name: '麋鹿', draw(ctx, seed) {
+    deer: { name: '小鹿', draw(ctx, seed) {
       const col = '#b5743f', ant = '#7a4a2a';
       [-1, 1].forEach((d, i) => {
         line(ctx, [[d * 40, -262], [d * 62, -330], [d * 50, -372]], 13, ant, seed + i);
@@ -1179,7 +1179,7 @@
   }
 
   // ---------- 動物挑選規則 ----------
-  // 誰會來：大多是狗狗；背景選貓咪樂園時是小貓。每隻有幾句自己的來意（後面會接「，還帶了一份禮物給你！」）
+  // 誰會來：五種小動物隨機來（狗狗機率高一點點）；背景選貓咪樂園時是小貓。每隻有幾句自己的來意（後面會接「，還帶了一份禮物給你！」）
   const STORIES = {
     dog: ['狗狗一路搖著尾巴跑來，說也想跟你一起過聖誕節', '狗狗聞了聞你的樹，開心得轉了三圈', '狗狗跑了好遠好遠，就是想第一個來看你的樹',
       '白白的狗狗踩著雪跑來，差點跟雪地分不出來', '狗狗看到你的樹亮晶晶的，尾巴搖個不停', '狗狗說聖誕節最想見的就是你，一大早就出門了',
@@ -1200,7 +1200,10 @@
     return out;
   }
   const SPECIAL_CHANCE = 0.45;
-  function pickAnimals(tree, rand) {
+  // 平常的機率（比重）：狗狗 1.6，其他各 1；上一次來過的那隻，這次比重只剩三成，比較不會連續同一隻
+  const ANIMAL_WEIGHTS = [['cat', 1], ['bear', 1], ['deer', 1], ['penguin', 1], ['dog', 1.6]];
+  const LAST_WEIGHT = 0.3;
+  function pickAnimals(tree, rand, last) {
     tree = clean(tree);
     const r = rand || Math.random, story = k => STORIES[k][Math.floor(r() * STORIES[k].length)];
     let kind = 'dog', reason;
@@ -1210,7 +1213,13 @@
     } else {
       const special = specialStories(tree);
       if (special.length && r() < SPECIAL_CHANCE) { const sp = special[Math.floor(r() * special.length)]; kind = sp[0]; reason = sp[1]; }
-      else reason = story('dog');
+      else {
+        const ws = ANIMAL_WEIGHTS.map(([k, w]) => [k, k === last ? w * LAST_WEIGHT : w]);
+        let x = r() * ws.reduce((sum, p) => sum + p[1], 0);
+        kind = ws[ws.length - 1][0];
+        for (const [k, w] of ws) { if (x < w) { kind = k; break; } x -= w; }
+        reason = story(kind);
+      }
     }
     return { animals: [kind], reason: reason, title: ANIMALS[kind].name + '來送禮了！', total: tree.items.length };
   }
@@ -1524,7 +1533,7 @@
     drawScene, drawGround, drawBase, drawDecorations, drawSticker, drawAnimal, drawTexts, drawGrain, drawExtras,
     gift, giftBase, giftLid, hearts, lightBulbs, bulbGlow, bulbBody, dot, paint, ellipse, circle, face, snowFace,
     drawFaces, faceAnchors, faceHits, faceRange,
-    BALL_R, setBallPhoto, ballPhoto, drawPhotoBall, drawParcel, specialStories,
+    BALL_R, setBallPhoto, ballPhoto, drawPhotoBall, drawParcel, specialStories, ANIMAL_WEIGHTS,
     ready() { return dogLoaded; },
     area(tree) { const b = BASES[clean(tree).base]; return b.shapes(); },
     stickerRadius(k) { const s = STICKERS[k]; return (s && s.r) || 54; }

@@ -1515,7 +1515,9 @@
       track('send-tree', '送出聖誕樹');
       this.tree.note = Math.floor(Math.random() * NOTES.length);
       this.saveDraft();
-      const tree = JSON.parse(JSON.stringify(this.tree)), pick = A.pickAnimals(tree);
+      // 記住上一次來的是誰，下次比較不會又是同一隻
+      const tree = JSON.parse(JSON.stringify(this.tree)), pick = A.pickAnimals(tree, null, store.get('xmas.lastAnimal', null));
+      store.set('xmas.lastAnimal', pick.animals[0]);
       this.busy = true;
       this.stage.lock = true;
       this.stage.sel = -1;
